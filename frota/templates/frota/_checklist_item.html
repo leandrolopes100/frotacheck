@@ -1,23 +1,26 @@
-<div class="checklist-row group flex items-center gap-3 px-5 py-4 transition-all duration-100 border-l-[3px] select-none {% if field.value %}is-ok{% endif %}">
+<div class="checklist-row flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 px-4 sm:px-5 py-3.5 transition-all duration-100 border-l-[3px] select-none {% if field.value %}is-ok{% endif %}">
 
-    <!-- Label -->
-    <span class="check-label flex-1 text-sm font-medium leading-snug transition-colors duration-100">
+    <span class="check-label flex-1 flex items-center flex-wrap gap-2 text-[15px] font-medium leading-snug transition-colors duration-100">
         {{ field.label }}
+        {% if critico %}
+        <span class="badge-critico inline-flex items-center gap-1 text-[11px] font-bold px-1.5 py-0.5 rounded"
+              title="Avaria neste item bloqueia o veículo">
+            <i class="fas fa-lock text-[10px]"></i> Crítico
+        </span>
+        {% endif %}
     </span>
 
-    <!-- Escolha explícita: nenhuma opção pré-selecionada -->
-    <div class="flex items-center gap-1.5 flex-shrink-0">
-        <button type="button" class="check-btn check-btn-ok {% if field.value %}is-active{% endif %} text-[11px] font-bold px-3 py-1.5 rounded-lg border transition-all duration-100"
+    <div class="grid grid-cols-2 gap-2 w-full sm:w-auto sm:flex-shrink-0">
+        <button type="button" class="check-btn check-btn-ok {% if field.value %}is-active{% endif %} h-11 sm:w-28 inline-flex items-center justify-center gap-1.5 text-sm font-semibold rounded-lg border transition-all duration-100"
                 onclick="definirItem(this, true)">
-            <i class="fas fa-check text-[9px]"></i> OK
+            <i class="fas fa-check"></i> OK
         </button>
-        <button type="button" class="check-btn check-btn-avaria text-[11px] font-bold px-3 py-1.5 rounded-lg border transition-all duration-100"
+        <button type="button" class="check-btn check-btn-avaria h-11 sm:w-28 inline-flex items-center justify-center gap-1.5 text-sm font-semibold rounded-lg border transition-all duration-100"
                 onclick="definirItem(this, false)">
-            <i class="fas fa-triangle-exclamation text-[9px]"></i> Avaria
+            <i class="fas fa-triangle-exclamation"></i> Avaria
         </button>
     </div>
 
-    <!-- Hidden real input -->
     <input type="checkbox"
            name="{{ field.html_name }}"
            id="{{ field.id_for_label }}"

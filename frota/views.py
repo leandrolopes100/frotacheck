@@ -661,19 +661,19 @@ class VeiculoDetailView(LoginRequiredMixin, VeiculoBaseView, DetailView):
         # Histórico de KM
         km_hist = list(
             Checklist.objects.filter(veiculo=self.object)
-            .order_by('data_realizada').values('data_realizada', 'km_atual')[:20]
-        )
-        context['km_labels'] = [c['data_realizada'].strftime('%d/%m') for c in km_hist]
+            .order_by('-data_realizada').values('data_realizada', 'km_atual')[:20]
+        )[::-1]
+        context['km_labels'] = [timezone.localtime(c['data_realizada']).strftime('%d/%m') for c in km_hist]
         context['km_data'] = [c['km_atual'] for c in km_hist]
         context['tem_km_historico'] = len(km_hist) >= 2
 
         # Alerta de revisão por KM
-        if self.object.km_proxima_revisao and km_hist:
-            ultimo_km = km_hist[-1]['km_atual']
-            context['alerta_km_revisao'] = ultimo_km >= (self.object.km_proxima_revisao - 500)
-            context['ultimo_km'] = ultimo_km
-        else:
-            context['alerta_km_revisao'] = False
+        ultimo_km = km_hist[-1]['km_atual'] if km_hist else None
+        context['ultimo_km'] = ultimo_km
+        context['alerta_km_revisao'] = bool(
+            self.object.km_proxima_revisao and ultimo_km is not None
+            and ultimo_km >= self.object.km_proxima_revisao - 500
+        )
 
         # Alertas de documentos
         v = self.object

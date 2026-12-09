@@ -5,22 +5,22 @@
 {% block header_title %}Nova Inspeção{% endblock %}
 
 {% block content %}
-<div class="max-w-3xl mx-auto pb-28">
+<div class="max-w-3xl mx-auto pb-6">
 
     <!-- ── Cabeçalho ── -->
     <div class="flex items-center justify-between mb-6">
         <div>
             <div class="flex items-center gap-2 mb-1">
                 <a href="{% url 'checklist_list' %}" class="text-xs font-medium transition-colors link-muted">Dashboard</a>
-                <i class="fas fa-chevron-right text-[9px]" style="color:#30363d"></i>
-                <span class="text-xs font-semibold" style="color:#3fb950">Nova Inspeção</span>
+                <i class="fas fa-chevron-right text-[11px]" style="color:var(--border-strong)"></i>
+                <span class="text-xs font-semibold" style="color:var(--green)">Nova Inspeção</span>
             </div>
-            <h2 class="text-2xl font-bold tracking-tight" style="color:#e6edf3">Checklist Veicular</h2>
-            <p class="text-sm mt-0.5" style="color:#8b949e">Preencha todos os campos para registrar a vistoria.</p>
+            <h2 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary)">Checklist Veicular</h2>
+            <p class="text-sm mt-0.5" style="color:var(--text-muted)">Preencha todos os campos para registrar a vistoria.</p>
         </div>
         <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
              style="background:rgba(63,185,80,0.12)">
-            <i class="fas fa-clipboard-check text-base" style="color:#3fb950"></i>
+            <i class="fas fa-clipboard-check text-base" style="color:var(--green)"></i>
         </div>
     </div>
 
@@ -31,52 +31,52 @@
             <!-- Step 1 -->
             <div class="step-item flex-1 flex flex-col items-center gap-1.5" data-step="1">
                 <div class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200"
-                     style="background:#3fb950; color:#0d1117; box-shadow:0 0 0 3px rgba(63,185,80,0.2)">
-                    <i class="fas fa-id-card text-[11px]"></i>
+                     style="background:var(--green); color:#fff; box-shadow:0 0 0 3px rgba(63,185,80,0.2)">
+                    <i class="fas fa-id-card text-[12px]"></i>
                 </div>
-                <span class="step-label text-[10px] font-semibold uppercase tracking-wider hidden sm:block" style="color:#3fb950">Identificação</span>
+                <span class="step-label text-[12px] font-semibold uppercase tracking-wider hidden sm:block" style="color:var(--green)">Identificação</span>
             </div>
 
             <!-- Connector -->
-            <div class="step-connector flex-1 h-0.5 mb-4 transition-all duration-300" style="background:rgba(255,255,255,0.08)">
-                <div class="step-fill h-full w-0 transition-all duration-400" style="background:#3fb950"></div>
+            <div class="step-connector flex-1 h-0.5 mb-4 transition-all duration-300" style="background:rgba(31,35,40,0.08)">
+                <div class="step-fill h-full w-0 transition-all duration-400" style="background:var(--green)"></div>
             </div>
 
             <!-- Step 2 -->
             <div class="step-item flex-1 flex flex-col items-center gap-1.5" data-step="2">
                 <div class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200"
-                     style="background:#1c2128; color:#484f58">
-                    <i class="fas fa-shield-halved text-[11px]"></i>
+                     style="background:var(--bg-elevated); color:var(--text-dim)">
+                    <i class="fas fa-shield-halved text-[12px]"></i>
                 </div>
-                <span class="step-label text-[10px] font-semibold uppercase tracking-wider hidden sm:block" style="color:#484f58">Vistoria</span>
+                <span class="step-label text-[12px] font-semibold uppercase tracking-wider hidden sm:block" style="color:var(--text-dim)">Vistoria</span>
             </div>
 
             <!-- Connector -->
-            <div class="step-connector flex-1 h-0.5 mb-4 transition-all duration-300" style="background:rgba(255,255,255,0.08)">
-                <div class="step-fill h-full w-0 transition-all duration-400" style="background:#3fb950"></div>
+            <div class="step-connector flex-1 h-0.5 mb-4 transition-all duration-300" style="background:rgba(31,35,40,0.08)">
+                <div class="step-fill h-full w-0 transition-all duration-400" style="background:var(--green)"></div>
             </div>
 
             <!-- Step 3 -->
             <div class="step-item flex-1 flex flex-col items-center gap-1.5" data-step="3">
                 <div class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200"
-                     style="background:#1c2128; color:#484f58">
-                    <i class="fas fa-camera text-[11px]"></i>
+                     style="background:var(--bg-elevated); color:var(--text-dim)">
+                    <i class="fas fa-camera text-[12px]"></i>
                 </div>
-                <span class="step-label text-[10px] font-semibold uppercase tracking-wider hidden sm:block" style="color:#484f58">Evidências</span>
+                <span class="step-label text-[12px] font-semibold uppercase tracking-wider hidden sm:block" style="color:var(--text-dim)">Evidências</span>
             </div>
 
             <!-- Connector -->
-            <div class="step-connector flex-1 h-0.5 mb-4 transition-all duration-300" style="background:rgba(255,255,255,0.08)">
-                <div class="step-fill h-full w-0 transition-all duration-400" style="background:#3fb950"></div>
+            <div class="step-connector flex-1 h-0.5 mb-4 transition-all duration-300" style="background:rgba(31,35,40,0.08)">
+                <div class="step-fill h-full w-0 transition-all duration-400" style="background:var(--green)"></div>
             </div>
 
             <!-- Step 4 -->
             <div class="step-item flex-1 flex flex-col items-center gap-1.5" data-step="4">
                 <div class="step-circle w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-200"
-                     style="background:#1c2128; color:#484f58">
-                    <i class="fas fa-paper-plane text-[11px]"></i>
+                     style="background:var(--bg-elevated); color:var(--text-dim)">
+                    <i class="fas fa-paper-plane text-[12px]"></i>
                 </div>
-                <span class="step-label text-[10px] font-semibold uppercase tracking-wider hidden sm:block" style="color:#484f58">Envio</span>
+                <span class="step-label text-[12px] font-semibold uppercase tracking-wider hidden sm:block" style="color:var(--text-dim)">Envio</span>
             </div>
 
         </div>
@@ -86,11 +86,11 @@
     {% if veiculo_qr and veiculo_qr.bloqueado %}
     <div class="alert-item alert-danger mb-5">
         <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(248,81,73,0.1)">
-            <i class="fas fa-lock" style="color:#f85149"></i>
+            <i class="fas fa-lock" style="color:var(--red)"></i>
         </div>
         <div>
-            <p class="text-sm font-semibold" style="color:#f85149">Veículo {{ veiculo_qr.placa }} bloqueado para despacho</p>
-            <p class="text-xs mt-0.5" style="color:#8b949e">{{ veiculo_qr.motivo_bloqueio|default:"Consulte o gestor antes de prosseguir." }}</p>
+            <p class="text-sm font-semibold" style="color:var(--red)">Veículo {{ veiculo_qr.placa }} bloqueado para despacho</p>
+            <p class="text-xs mt-0.5" style="color:var(--text-muted)">{{ veiculo_qr.motivo_bloqueio|default:"Consulte o gestor antes de prosseguir." }}</p>
         </div>
     </div>
     {% endif %}
@@ -98,10 +98,10 @@
     <!-- ── Erros ── -->
     {% if form.errors or fotos.errors %}
     <div class="alert-item alert-danger mb-5">
-        <i class="fas fa-triangle-exclamation flex-shrink-0" style="color:#f85149"></i>
+        <i class="fas fa-triangle-exclamation flex-shrink-0" style="color:var(--red)"></i>
         <div>
-            <p class="text-sm font-semibold mb-1" style="color:#f85149">Corrija os erros antes de enviar:</p>
-            <ul class="text-xs space-y-0.5 list-disc pl-4" style="color:#8b949e">
+            <p class="text-sm font-semibold mb-1" style="color:var(--red)">Corrija os erros antes de enviar:</p>
+            <ul class="text-xs space-y-0.5 list-disc pl-4" style="color:var(--text-muted)">
                 {% for field, errors in form.errors.items %}<li>{{ field|capfirst }}: {{ errors.0 }}</li>{% endfor %}
                 {% for foto_form in fotos %}
                     {% if foto_form.errors %}<li>Foto {{ forloop.counter }}: Verifique a imagem ou descrição.</li>{% endif %}
@@ -123,23 +123,23 @@
         <!-- PASSO 1 — Identificação -->
         <section id="step-identificacao" class="card overflow-hidden scroll-mt-20">
 
-            <div class="flex items-center gap-3 px-5 py-3.5" style="border-bottom:1px solid rgba(255,255,255,0.05)">
-                <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0"
-                     style="background:#3fb950; color:#0d1117">1</div>
-                <span class="text-xs font-bold uppercase tracking-wider" style="color:#e6edf3">Identificação do Protocolo</span>
+            <div class="flex items-center gap-3 px-5 py-3.5" style="border-bottom:1px solid rgba(31,35,40,0.05)">
+                <div class="w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold flex-shrink-0"
+                     style="background:var(--green); color:#fff">1</div>
+                <span class="text-base font-semibold" style="color:var(--text-primary)">Identificação do Protocolo</span>
             </div>
 
             <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {% for field in form %}
                     {% if field.field.widget.input_type != "checkbox" and field.name != "latitude" and field.name != "longitude" and field.name != "itens_tocados" and field.name != "observacoes" %}
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:#8b949e">
+                        <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-secondary)">
                             {{ field.label }}
-                            {% if field.field.required %}<span style="color:#f85149" class="ml-0.5">*</span>{% endif %}
+                            {% if field.field.required %}<span style="color:var(--red)" class="ml-0.5">*</span>{% endif %}
                         </label>
                         {{ field }}
                         {% if field.errors %}
-                        <p class="text-xs mt-1" style="color:#f85149">{{ field.errors.0 }}</p>
+                        <p class="text-xs mt-1" style="color:var(--red)">{{ field.errors.0 }}</p>
                         {% endif %}
                     </div>
                     {% endif %}
@@ -150,71 +150,71 @@
         <!-- PASSO 2 — Itens de Vistoria -->
         <section id="step-vistoria" class="card overflow-hidden scroll-mt-20">
 
-            <div class="flex items-center gap-3 px-5 py-3.5" style="border-bottom:1px solid rgba(255,255,255,0.05)">
-                <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0"
-                     style="background:#3fb950; color:#0d1117">2</div>
-                <span class="text-xs font-bold uppercase tracking-wider" style="color:#e6edf3">Itens de Segurança</span>
-                <span class="ml-auto text-[10px] font-semibold" style="color:#484f58">28 itens no total</span>
+            <div class="flex items-center gap-3 px-5 py-3.5" style="border-bottom:1px solid rgba(31,35,40,0.05)">
+                <div class="w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold flex-shrink-0"
+                     style="background:var(--green); color:#fff">2</div>
+                <span class="text-base font-semibold" style="color:var(--text-primary)">Itens de Segurança</span>
+                <span class="ml-auto text-xs font-semibold" style="color:var(--text-muted)">28 itens</span>
             </div>
 
             <!-- Iluminação -->
-            <div style="border-bottom:1px solid rgba(255,255,255,0.05)">
+            <div style="border-bottom:1px solid rgba(31,35,40,0.05)">
                 <div class="group-header flex items-center justify-between px-5 py-3" style="background:rgba(210,153,34,0.06)">
                     <div class="flex items-center gap-2.5">
                         <div class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(210,153,34,0.15)">
-                            <i class="fas fa-lightbulb text-[11px]" style="color:#d29922"></i>
+                            <i class="fas fa-lightbulb text-[12px]" style="color:var(--yellow)"></i>
                         </div>
-                        <span class="text-xs font-bold" style="color:#c9d1d9">Iluminação</span>
+                        <span class="text-sm font-bold" style="color:var(--text-primary)">Iluminação</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="group-counter text-[10px] font-semibold px-2 py-0.5 rounded-full transition-all" data-total="4"
-                              style="background:rgba(255,255,255,0.06); color:#484f58">0/4</span>
+                        <span class="group-counter text-xs font-semibold px-2.5 py-1 rounded-full transition-all" data-total="4"
+                              style="background:var(--bg-card); color:var(--text-muted); border:1px solid var(--border)">0 de 4</span>
                     </div>
                 </div>
-                <div id="group-iluminacao" style="border-color:rgba(255,255,255,0.04)">
-                    {% include "frota/_checklist_item.html" with field=form.farol %}
-                    {% include "frota/_checklist_item.html" with field=form.lanterna %}
-                    {% include "frota/_checklist_item.html" with field=form.re_freio %}
-                    {% include "frota/_checklist_item.html" with field=form.piscas %}
+                <div id="group-iluminacao" style="border-color:rgba(31,35,40,0.04)">
+                    {% include "frota/_checklist_item.html" with field=form.farol critico=True %}
+                    {% include "frota/_checklist_item.html" with field=form.lanterna critico=True %}
+                    {% include "frota/_checklist_item.html" with field=form.re_freio critico=True %}
+                    {% include "frota/_checklist_item.html" with field=form.piscas critico=True %}
                 </div>
             </div>
 
             <!-- Mecânica -->
-            <div style="border-bottom:1px solid rgba(255,255,255,0.05)">
+            <div style="border-bottom:1px solid rgba(31,35,40,0.05)">
                 <div class="group-header flex items-center justify-between px-5 py-3" style="background:rgba(56,139,253,0.06)">
                     <div class="flex items-center gap-2.5">
                         <div class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(56,139,253,0.15)">
-                            <i class="fas fa-gears text-[11px]" style="color:#388bfd"></i>
+                            <i class="fas fa-gears text-[12px]" style="color:var(--blue)"></i>
                         </div>
-                        <span class="text-xs font-bold" style="color:#c9d1d9">Mecânica</span>
+                        <span class="text-sm font-bold" style="color:var(--text-primary)">Mecânica</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="group-counter text-[10px] font-semibold px-2 py-0.5 rounded-full transition-all" data-total="6"
-                              style="background:rgba(255,255,255,0.06); color:#484f58">0/6</span>
+                        <span class="group-counter text-xs font-semibold px-2.5 py-1 rounded-full transition-all" data-total="6"
+                              style="background:var(--bg-card); color:var(--text-muted); border:1px solid var(--border)">0 de 6</span>
                     </div>
                 </div>
                 <div id="group-mecanica">
-                    {% include "frota/_checklist_item.html" with field=form.pneus %}
-                    {% include "frota/_checklist_item.html" with field=form.amortecedor %}
-                    {% include "frota/_checklist_item.html" with field=form.bateria %}
+                    {% include "frota/_checklist_item.html" with field=form.pneus critico=True %}
+                    {% include "frota/_checklist_item.html" with field=form.amortecedor critico=True %}
+                    {% include "frota/_checklist_item.html" with field=form.bateria critico=True %}
                     {% include "frota/_checklist_item.html" with field=form.oleo %}
-                    {% include "frota/_checklist_item.html" with field=form.arrefecimento_radiador %}
-                    {% include "frota/_checklist_item.html" with field=form.vazamentos %}
+                    {% include "frota/_checklist_item.html" with field=form.arrefecimento_radiador critico=True %}
+                    {% include "frota/_checklist_item.html" with field=form.vazamentos critico=True %}
                 </div>
             </div>
 
             <!-- Externa / Segurança -->
-            <div style="border-bottom:1px solid rgba(255,255,255,0.05)">
+            <div style="border-bottom:1px solid rgba(31,35,40,0.05)">
                 <div class="group-header flex items-center justify-between px-5 py-3" style="background:rgba(63,185,80,0.06)">
                     <div class="flex items-center gap-2.5">
                         <div class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(63,185,80,0.15)">
-                            <i class="fas fa-shield-halved text-[11px]" style="color:#3fb950"></i>
+                            <i class="fas fa-shield-halved text-[12px]" style="color:var(--green)"></i>
                         </div>
-                        <span class="text-xs font-bold" style="color:#c9d1d9">Externa / Segurança</span>
+                        <span class="text-sm font-bold" style="color:var(--text-primary)">Externa / Segurança</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="group-counter text-[10px] font-semibold px-2 py-0.5 rounded-full transition-all" data-total="7"
-                              style="background:rgba(255,255,255,0.06); color:#484f58">0/7</span>
+                        <span class="group-counter text-xs font-semibold px-2.5 py-1 rounded-full transition-all" data-total="7"
+                              style="background:var(--bg-card); color:var(--text-muted); border:1px solid var(--border)">0 de 7</span>
                     </div>
                 </div>
                 <div id="group-externa">
@@ -233,13 +233,13 @@
                 <div class="group-header flex items-center justify-between px-5 py-3" style="background:rgba(163,113,247,0.06)">
                     <div class="flex items-center gap-2.5">
                         <div class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(163,113,247,0.15)">
-                            <i class="fas fa-car-side text-[11px]" style="color:#a371f7"></i>
+                            <i class="fas fa-car-side text-[12px]" style="color:var(--purple)"></i>
                         </div>
-                        <span class="text-xs font-bold" style="color:#c9d1d9">Interna</span>
+                        <span class="text-sm font-bold" style="color:var(--text-primary)">Interna</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="group-counter text-[10px] font-semibold px-2 py-0.5 rounded-full transition-all" data-total="11"
-                              style="background:rgba(255,255,255,0.06); color:#484f58">0/11</span>
+                        <span class="group-counter text-xs font-semibold px-2.5 py-1 rounded-full transition-all" data-total="11"
+                              style="background:var(--bg-card); color:var(--text-muted); border:1px solid var(--border)">0 de 11</span>
                     </div>
                 </div>
                 <div id="group-interna">
@@ -247,7 +247,7 @@
                     {% include "frota/_checklist_item.html" with field=form.iluminacao_interna %}
                     {% include "frota/_checklist_item.html" with field=form.bancos %}
                     {% include "frota/_checklist_item.html" with field=form.tapetes %}
-                    {% include "frota/_checklist_item.html" with field=form.freio_mao %}
+                    {% include "frota/_checklist_item.html" with field=form.freio_mao critico=True %}
                     {% include "frota/_checklist_item.html" with field=form.ar_condicionado %}
                     {% include "frota/_checklist_item.html" with field=form.som %}
                     {% include "frota/_checklist_item.html" with field=form.teto %}
@@ -262,12 +262,12 @@
         <!-- PASSO 3 — Evidências Fotográficas -->
         <section id="step-evidencias" class="card overflow-hidden scroll-mt-20">
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5" style="border-bottom:1px solid rgba(255,255,255,0.05)">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5" style="border-bottom:1px solid rgba(31,35,40,0.05)">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0"
-                         style="background:#3fb950; color:#0d1117">3</div>
-                    <span class="text-xs font-bold uppercase tracking-wider truncate" style="color:#e6edf3">Evidências Fotográficas</span>
-                    <span class="text-[10px] font-medium flex-shrink-0" style="color:#484f58">Opcional</span>
+                    <div class="w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold flex-shrink-0"
+                         style="background:var(--green); color:#fff">3</div>
+                    <span class="text-base font-semibold truncate" style="color:var(--text-primary)">Evidências Fotográficas</span>
+                    <span class="text-[12px] font-medium flex-shrink-0" style="color:var(--text-dim)">Opcional</span>
                 </div>
                 <button type="button" id="add-foto" class="btn-primary text-xs flex-shrink-0">
                     <i class="fas fa-plus"></i> Adicionar foto
@@ -277,7 +277,7 @@
             <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4" id="fotos-container">
                 {% for foto_form in fotos %}
                 <div class="foto-item relative rounded-xl overflow-hidden transition-all"
-                     style="border:1px solid rgba(255,255,255,0.08); background:#1c2128">
+                     style="border:1px solid rgba(31,35,40,0.08); background:var(--bg-elevated)">
                     {% for hidden in foto_form.hidden_fields %}{{ hidden }}{% endfor %}
 
                     <button type="button" onclick="removeFoto(this)"
@@ -286,14 +286,14 @@
                     </button>
 
                     <div class="preview-box aspect-video flex items-center justify-center overflow-hidden cursor-pointer relative"
-                         style="background:#161b22"
+                         style="background:var(--bg-card)"
                          onclick="this.parentElement.querySelector('input[type=file]').click()">
                         {% if foto_form.instance.imagem %}
                             <img src="{{ foto_form.instance.imagem.url }}"
                                  class="w-full h-full object-cover preview-img">
                         {% else %}
-                            <div class="foto-placeholder flex flex-col items-center gap-2" style="color:#484f58">
-                                <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(255,255,255,0.05)">
+                            <div class="foto-placeholder flex flex-col items-center gap-2" style="color:var(--text-dim)">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(31,35,40,0.05)">
                                     <i class="fas fa-camera text-lg"></i>
                                 </div>
                                 <span class="text-xs font-medium">Toque para fotografar</span>
@@ -308,12 +308,12 @@
                     <div class="hidden">{{ foto_form.imagem }}</div>
 
                     <div class="p-3">
-                        <label class="block text-[10px] font-semibold uppercase tracking-wider mb-1.5" style="color:#484f58">
-                            Descrição <span style="color:#f85149">*</span>
+                        <label class="block text-[12px] font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-dim)">
+                            Descrição <span style="color:var(--red)">*</span>
                         </label>
                         {{ foto_form.descricao }}
                         {% if foto_form.errors.descricao %}
-                        <p class="text-xs mt-1" style="color:#f85149">{{ foto_form.errors.descricao.0 }}</p>
+                        <p class="text-xs mt-1" style="color:var(--red)">{{ foto_form.errors.descricao.0 }}</p>
                         {% endif %}
                     </div>
                 </div>
@@ -325,15 +325,15 @@
         <!-- PASSO 4 — Observações e Envio -->
         <section id="step-envio" class="card overflow-hidden scroll-mt-20">
 
-            <div class="flex items-center gap-3 px-5 py-3.5" style="border-bottom:1px solid rgba(255,255,255,0.05)">
-                <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0"
-                     style="background:#3fb950; color:#0d1117">4</div>
-                <span class="text-xs font-bold uppercase tracking-wider" style="color:#e6edf3">Observações do Condutor</span>
+            <div class="flex items-center gap-3 px-5 py-3.5" style="border-bottom:1px solid rgba(31,35,40,0.05)">
+                <div class="w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold flex-shrink-0"
+                     style="background:var(--green); color:#fff">4</div>
+                <span class="text-base font-semibold" style="color:var(--text-primary)">Observações do Condutor</span>
             </div>
 
             <div class="p-5">
-                <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color:#8b949e">
-                    Observações <span class="font-normal" style="color:#484f58">(opcional)</span>
+                <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-secondary)">
+                    Observações <span class="font-normal" style="color:var(--text-dim)">(opcional)</span>
                 </label>
                 {{ form.observacoes }}
             </div>
@@ -343,32 +343,34 @@
         <!-- ── GPS Status + Botão ── -->
         <div class="card p-5">
 
-            <div id="gps-status" class="flex items-center gap-3 mb-4 p-3 rounded-xl border transition-all duration-300"
+            <div id="gps-status" class="flex items-center gap-3 mb-3 p-3 rounded-xl border transition-all duration-300"
                  style="background:rgba(210,153,34,0.08); border-color:rgba(210,153,34,0.25)">
                 <div id="gps-icon-wrap" class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
                      style="background:rgba(210,153,34,0.1)">
-                    <i id="gps-icon" class="fas fa-spinner fa-spin text-sm" style="color:#d29922"></i>
+                    <i id="gps-icon" class="fas fa-spinner fa-spin text-sm" style="color:var(--yellow)"></i>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <p id="gps-title" class="text-sm font-semibold" style="color:#d29922">Aguardando localização GPS...</p>
-                    <p id="gps-desc" class="text-xs mt-0.5" style="color:#8b949e">O GPS é necessário para finalizar a vistoria.</p>
+                    <p id="gps-title" class="text-sm font-semibold" style="color:var(--yellow)">Aguardando localização GPS...</p>
+                    <p id="gps-desc" class="text-xs mt-0.5" style="color:var(--text-muted)">O GPS é necessário para finalizar a vistoria.</p>
                 </div>
-                <div id="gps-dot" class="w-2 h-2 rounded-full animate-pulse flex-shrink-0" style="background:#d29922"></div>
+                <div id="gps-dot" class="w-2 h-2 rounded-full animate-pulse flex-shrink-0" style="background:var(--yellow)"></div>
             </div>
 
+            <p class="text-center text-xs" style="color:var(--text-muted)">
+                Todos os campos marcados com <span style="color:var(--red)">*</span> são obrigatórios.
+            </p>
+
+        </div>
+
+        <div class="barra-envio sticky bottom-0 z-20 -mx-4 sm:mx-0 px-4 sm:px-0 py-3">
             <button type="submit" id="submit-btn" disabled
-                    class="w-full py-4 rounded-lg text-sm font-bold text-white transition-all duration-200 relative overflow-hidden"
-                    style="background:rgba(255,255,255,0.1); cursor:not-allowed">
+                    class="w-full py-4 rounded-lg text-base font-bold transition-all duration-200 relative overflow-hidden"
+                    style="cursor:not-allowed">
                 <span id="btn-text" class="flex items-center justify-center gap-2">
                     <i class="fas fa-lock text-sm"></i>
                     Aguardando GPS para finalizar
                 </span>
             </button>
-
-            <p class="text-center text-xs mt-3" style="color:#484f58">
-                Todos os campos marcados com <span style="color:#f85149">*</span> são obrigatórios.
-            </p>
-
         </div>
 
         </div>
@@ -377,17 +379,17 @@
 
 <!-- Template hidden para nova foto -->
 <template id="foto-template">
-    <div class="foto-item relative rounded-xl overflow-hidden foto-new" style="border:1px solid rgba(255,255,255,0.08); background:#1c2128">
+    <div class="foto-item relative rounded-xl overflow-hidden foto-new" style="border:1px solid rgba(31,35,40,0.08); background:var(--bg-elevated)">
         <button type="button" onclick="removeFoto(this)"
                 class="absolute top-2.5 right-2.5 z-10 w-7 h-7 flex items-center justify-center rounded-lg transition-colors icon-btn icon-btn--red">
             <i class="fas fa-xmark text-sm"></i>
         </button>
 
         <div class="preview-box aspect-video flex items-center justify-center overflow-hidden cursor-pointer relative"
-             style="background:#161b22"
+             style="background:var(--bg-card)"
              onclick="this.parentElement.querySelector('input[type=file]').click()">
-            <div class="foto-placeholder flex flex-col items-center gap-2" style="color:#484f58">
-                <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(255,255,255,0.05)">
+            <div class="foto-placeholder flex flex-col items-center gap-2" style="color:var(--text-dim)">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(31,35,40,0.05)">
                     <i class="fas fa-camera text-lg"></i>
                 </div>
                 <span class="text-xs font-medium">Toque para fotografar</span>
@@ -402,13 +404,13 @@
         </div>
 
         <div class="p-3">
-            <label class="block text-[10px] font-semibold uppercase tracking-wider mb-1.5" style="color:#484f58">
-                Descrição <span style="color:#f85149">*</span>
+            <label class="block text-[12px] font-semibold uppercase tracking-wider mb-1.5" style="color:var(--text-dim)">
+                Descrição <span style="color:var(--red)">*</span>
             </label>
             <textarea name="fotos-__prefix__-descricao" id="id_fotos-__prefix__-descricao"
                       placeholder="Descreva a avaria ou evidência..."
                       rows="2"
-                      style="width:100%; padding:8px 10px; font-size:13px; border-radius:8px; background:#0d1117; border:1px solid rgba(255,255,255,0.12); color:#e6edf3; resize:none; outline:none; font-family:inherit"></textarea>
+                      style="width:100%; padding:8px 10px; font-size:13px; border-radius:8px; background:var(--bg-base); border:1px solid rgba(31,35,40,0.12); color:var(--text-primary); resize:none; outline:none; font-family:inherit"></textarea>
         </div>
 
         <input type="hidden" name="fotos-__prefix__-id" id="id_fotos-__prefix__-id">
@@ -416,19 +418,24 @@
 </template>
 
 <style>
-    .checklist-row { min-height: 52px; border-left-color: transparent; }
-    .checklist-row:hover { background: rgba(255,255,255,0.03); }
-    .checklist-row .check-label { color: #c9d1d9; }
+    .checklist-row { border-left-color: transparent; border-top: 1px solid var(--border-soft); }
+    .checklist-row .check-label { color: var(--text-primary); }
 
-    .checklist-row.is-ok { background: rgba(63,185,80,0.08) !important; border-left-color: #3fb950 !important; }
-    .checklist-row.is-ok .check-label { color: #8b949e; }
+    .checklist-row.is-ok { background: rgba(26,127,55,0.06) !important; border-left-color: var(--green) !important; }
 
-    .checklist-row.is-avaria { background: rgba(248,81,73,0.08) !important; border-left-color: #f85149 !important; }
-    .checklist-row.is-avaria .check-label { color: #f85149; font-weight: 600; }
+    .checklist-row.is-avaria { background: rgba(207,34,46,0.06) !important; border-left-color: var(--red) !important; }
+    .checklist-row.is-avaria .check-label { color: var(--red); font-weight: 600; }
 
-    .check-btn { background: transparent; border-color: rgba(255,255,255,0.15); color: #8b949e; }
-    .check-btn-ok.is-active { background: #3fb950 !important; border-color: #3fb950 !important; color: #0d1117 !important; }
-    .check-btn-avaria.is-active { background: #f85149 !important; border-color: #f85149 !important; color: #0d1117 !important; }
+    .badge-critico { background: rgba(207,34,46,0.08); color: var(--red); border: 1px solid rgba(207,34,46,0.25); }
+
+    .check-btn { background: var(--bg-card); border-color: var(--border-input); color: var(--text-secondary); }
+    .check-btn-ok:hover:not(.is-active)     { border-color: var(--green); color: var(--green); }
+    .check-btn-avaria:hover:not(.is-active) { border-color: var(--red); color: var(--red); }
+
+    .barra-envio { background: rgba(244,246,248,0.95); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-top: 1px solid var(--border); }
+    #submit-btn:disabled { background: var(--border); color: var(--text-muted); }
+    .check-btn-ok.is-active { background: var(--green) !important; border-color: var(--green) !important; color:#fff !important; }
+    .check-btn-avaria.is-active { background: var(--red) !important; border-color: var(--red) !important; color:#fff !important; }
 
     @keyframes fotoIn {
         from { opacity: 0; transform: scale(0.96) translateY(8px); }
@@ -440,22 +447,23 @@
     .gps-err { background: rgba(248,81,73,0.08) !important; border-color: rgba(248,81,73,0.25) !important; }
 
     .btn-submit-ok {
-        background: linear-gradient(135deg, #238636, #2ea043) !important;
+        background: var(--green) !important;
+        color: #fff !important;
         cursor: pointer !important;
     }
     .btn-submit-ok:hover {
-        background: linear-gradient(135deg, #2ea043, #3fb950) !important;
+        background: var(--green-strong) !important;
         box-shadow: 0 4px 14px rgba(63,185,80,0.3) !important;
     }
 
-    .step-done .step-circle { background: #3fb950 !important; color: #0d1117 !important; }
-    .step-active .step-circle { background: #3fb950 !important; color: #0d1117 !important; }
-    .step-done .step-label { color: #3fb950 !important; }
-    .step-active .step-label { color: #3fb950 !important; }
-    .connector-done { background: #3fb950 !important; }
+    .step-done .step-circle { background: var(--green) !important; color:#fff !important; }
+    .step-active .step-circle { background: var(--green) !important; color:#fff !important; }
+    .step-done .step-label { color: var(--green) !important; }
+    .step-active .step-label { color: var(--green) !important; }
+    .connector-done { background: var(--green) !important; }
 
     .foto-item textarea:focus {
-        border-color: #3fb950 !important;
+        border-color: var(--green) !important;
         box-shadow: 0 0 0 3px rgba(63,185,80,0.12) !important;
         outline: none !important;
     }
@@ -473,7 +481,7 @@ function atualizarBotaoEnvio() {
         btn.disabled = false;
         btn.classList.add('btn-submit-ok');
         btn.style.cursor = 'pointer';
-        btnText.innerHTML = '<i class="fas fa-check-circle text-sm"></i> Finalizar e Enviar Checklist';
+        btnText.innerHTML = '<i class="fas fa-check-circle text-sm"></i> Enviar checklist';
     } else {
         btn.disabled = true;
         btn.classList.remove('btn-submit-ok');
@@ -482,7 +490,7 @@ function atualizarBotaoEnvio() {
             btnText.innerHTML = '<i class="fas fa-lock text-sm"></i> Aguardando GPS para finalizar';
         } else {
             const faltam = TOTAL_ITENS - TOCADOS.size;
-            btnText.innerHTML = `<i class="fas fa-list-check text-sm"></i> Revise mais ${faltam} ${faltam === 1 ? 'item' : 'itens'} para enviar`;
+            btnText.innerHTML = `<i class="fas fa-list-check text-sm"></i> Falta${faltam === 1 ? '' : 'm'} ${faltam} ${faltam === 1 ? 'item' : 'itens'} para enviar`;
         }
     }
 }
@@ -524,14 +532,12 @@ function atualizarContador(cb) {
     const itens    = Array.from(group.querySelectorAll('.checklist-cb'));
     const total    = itens.length;
     const revisado = itens.filter(c => TOCADOS.has(c.name)).length;
-    counter.textContent = `${revisado}/${total}`;
-
     if (revisado === total && total > 0) {
-        counter.style.cssText = 'background:rgba(63,185,80,0.15);color:#3fb950';
-    } else if (revisado > 0) {
-        counter.style.cssText = 'background:rgba(63,185,80,0.08);color:#3fb950';
+        counter.innerHTML = '<i class="fas fa-check mr-1"></i>Conferido';
+        counter.style.cssText = 'background:#1a7f37;color:#fff;border:1px solid #1a7f37';
     } else {
-        counter.style.cssText = 'background:rgba(255,255,255,0.06);color:#484f58';
+        counter.textContent = `${revisado} de ${total}`;
+        counter.style.cssText = 'background:#fff;color:#57606a;border:1px solid #d8dee4';
     }
 }
 
@@ -566,15 +572,15 @@ function activateStep(idx) {
         const label  = item.querySelector('.step-label');
 
         if (i < idx) {
-            circle.style.cssText = 'background:#3fb950;color:#0d1117';
-            circle.innerHTML = '<svg class="w-3 h-3" viewBox="0 0 12 9" fill="none"><path d="M1.5 4.5L4.5 7.5L10.5 1.5" stroke="#0d1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-            if (label) label.style.color = '#3fb950';
+            circle.style.cssText = 'background:#1a7f37;color:#fff';
+            circle.innerHTML = '<svg class="w-3 h-3" viewBox="0 0 12 9" fill="none"><path d="M1.5 4.5L4.5 7.5L10.5 1.5" stroke="#f6f8fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            if (label) label.style.color = '#1a7f37';
         } else if (i === idx) {
-            circle.style.cssText = 'background:#3fb950;color:#0d1117';
-            if (label) label.style.color = '#3fb950';
+            circle.style.cssText = 'background:#1a7f37;color:#fff';
+            if (label) label.style.color = '#1a7f37';
         } else {
-            circle.style.cssText = 'background:#1c2128;color:#484f58';
-            if (label) label.style.color = '#484f58';
+            circle.style.cssText = 'background:#f3f5f7;color:#656d76';
+            if (label) label.style.color = '#656d76';
         }
     });
     CONNECTORS.forEach((fill, i) => { fill.style.width = i < idx ? '100%' : '0%'; });
@@ -613,12 +619,12 @@ function setupGPS() {
         gpsStatus.style.borderColor = 'rgba(63,185,80,0.25)';
         gpsIconW.style.background   = 'rgba(63,185,80,0.1)';
         gpsIcon.className           = 'fas fa-location-dot text-sm';
-        gpsIcon.style.color         = '#3fb950';
+        gpsIcon.style.color         = '#1a7f37';
         gpsTitle.textContent        = 'Localização confirmada';
-        gpsTitle.style.color        = '#3fb950';
+        gpsTitle.style.color        = '#1a7f37';
         gpsDesc.textContent         = `Lat: ${pos.coords.latitude.toFixed(5)}, Lon: ${pos.coords.longitude.toFixed(5)}`;
-        gpsDesc.style.color         = '#8b949e';
-        gpsDot.style.background     = '#3fb950';
+        gpsDesc.style.color         = '#57606a';
+        gpsDot.style.background     = '#1a7f37';
         gpsDot.classList.remove('animate-pulse');
 
         gpsConfirmado = true;
@@ -630,12 +636,12 @@ function setupGPS() {
         gpsStatus.style.borderColor = 'rgba(248,81,73,0.25)';
         gpsIconW.style.background   = 'rgba(248,81,73,0.1)';
         gpsIcon.className           = 'fas fa-triangle-exclamation text-sm';
-        gpsIcon.style.color         = '#f85149';
+        gpsIcon.style.color         = '#cf222e';
         gpsTitle.textContent        = 'GPS bloqueado — aguardando permissão';
-        gpsTitle.style.color        = '#f85149';
+        gpsTitle.style.color        = '#cf222e';
         gpsDesc.textContent         = 'Permita o acesso à localização nas configurações do navegador.';
-        gpsDesc.style.color         = '#8b949e';
-        gpsDot.style.background     = '#f85149';
+        gpsDesc.style.color         = '#57606a';
+        gpsDot.style.background     = '#cf222e';
         setTimeout(tryGPS, 6000);
     }
 

@@ -12,11 +12,11 @@
         <div>
             <div class="flex items-center gap-2 mb-1">
                 <a href="{% url 'checklist_list' %}" class="text-xs font-medium transition-colors link-muted">Início</a>
-                <i class="fas fa-chevron-right text-[9px]" style="color:#30363d"></i>
-                <span class="text-xs font-semibold" style="color:#3fb950">Colaboradores</span>
+                <i class="fas fa-chevron-right text-[11px]" style="color:var(--border-strong)"></i>
+                <span class="text-xs font-semibold" style="color:var(--green)">Colaboradores</span>
             </div>
-            <h2 class="text-2xl font-bold tracking-tight" style="color:#e6edf3">Colaboradores</h2>
-            <p class="text-sm mt-0.5" style="color:#8b949e">{{ funcionarios|length }} colaborador{{ funcionarios|length|pluralize:"es" }} cadastrado{{ funcionarios|length|pluralize:"s" }}</p>
+            <h2 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary)">Colaboradores</h2>
+            <p class="text-sm mt-0.5" style="color:var(--text-muted)">{{ funcionarios|length }} colaborador{{ funcionarios|length|pluralize:"es" }} cadastrado{{ funcionarios|length|pluralize:"s" }}</p>
         </div>
 
         <div class="flex items-center gap-2 flex-shrink-0">
@@ -29,24 +29,24 @@
 
     <!-- ── Filtros ── -->
     <div class="card p-3 mb-6">
-        <form method="GET" class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3">
+        <form method="GET" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <div class="relative w-full sm:flex-1 sm:min-w-[200px]">
-                <i class="fas fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color:#484f58"></i>
+                <i class="fas fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color:var(--text-dim)"></i>
                 <input type="text" name="busca" value="{{ request.GET.busca }}" placeholder="Nome ou CPF..."
                        class="form-input pl-9 text-sm">
             </div>
-            <select name="status" class="form-input w-full sm:w-auto sm:min-w-[180px] text-sm cursor-pointer">
+            <select name="status" class="form-input w-full sm:w-48 sm:flex-none text-sm cursor-pointer">
                 <option value="">Todos os Status</option>
                 <option value="valida" {% if request.GET.status == 'valida' %}selected{% endif %}>CNH válida</option>
                 <option value="vencendo" {% if request.GET.status == 'vencendo' %}selected{% endif %}>Vencendo em 30 dias</option>
                 <option value="vencida" {% if request.GET.status == 'vencida' %}selected{% endif %}>CNH vencida</option>
             </select>
-            <div class="flex gap-2">
+            <div class="flex gap-2 flex-shrink-0">
                 <button type="submit" class="btn-primary text-xs flex-1 sm:flex-initial justify-center">
                     <i class="fas fa-filter"></i> Filtrar
                 </button>
                 {% if request.GET.busca or request.GET.status %}
-                <a href="?" class="btn-secondary text-xs" style="color:#f85149">
+                <a href="?" class="btn-secondary text-xs" style="color:var(--red)">
                     <i class="fas fa-times"></i>
                 </a>
                 {% endif %}
@@ -63,12 +63,12 @@
             <div class="flex items-start justify-between mb-4">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm flex-shrink-0"
-                         style="background:rgba(163,113,247,0.12); color:#a371f7; border:1px solid rgba(163,113,247,0.2)">
+                         style="background:rgba(163,113,247,0.12); color:var(--purple); border:1px solid rgba(163,113,247,0.2)">
                         {{ f.nome_completo|slice:":2"|upper }}
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold leading-tight" style="color:#e6edf3">{{ f.nome_completo }}</h3>
-                        <p class="text-[10px] font-semibold uppercase tracking-wider mt-0.5" style="color:#484f58">{{ f.cargo }}</p>
+                        <h3 class="text-sm font-bold leading-tight" style="color:var(--text-primary)">{{ f.nome_completo }}</h3>
+                        <p class="text-[12px] font-medium mt-0.5" style="color:var(--text-dim)">{{ f.cargo }}</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-1">
@@ -84,7 +84,7 @@
                             <i class="fas fa-trash text-xs"></i>
                         </a>
                     {% else %}
-                        <i class="fas fa-lock text-xs" style="color:#30363d" title="Acesso restrito"></i>
+                        <i class="fas fa-lock text-xs" style="color:var(--border-strong)" title="Acesso restrito"></i>
                     {% endif %}
                 </div>
             </div>
@@ -95,16 +95,16 @@
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <i class="fas fa-id-card text-sm"
-                           style="color:{% if f.validade_cnh < hoje %}#f85149{% elif f.validade_cnh <= limite_alerta_cnh %}#d29922{% else %}#3fb950{% endif %}"></i>
+                           style="color:{% if f.validade_cnh < hoje %}var(--red){% elif f.validade_cnh <= limite_alerta_cnh %}var(--yellow){% else %}var(--green){% endif %}"></i>
                         <span class="text-xs font-semibold"
-                              style="color:{% if f.validade_cnh < hoje %}#f85149{% elif f.validade_cnh <= limite_alerta_cnh %}#d29922{% else %}#3fb950{% endif %}">
+                              style="color:{% if f.validade_cnh < hoje %}var(--red){% elif f.validade_cnh <= limite_alerta_cnh %}var(--yellow){% else %}var(--green){% endif %}">
                             {% if f.validade_cnh < hoje %}CNH Vencida
                             {% elif f.validade_cnh <= limite_alerta_cnh %}Vence em Breve
                             {% else %}CNH Válida{% endif %}
                         </span>
                     </div>
-                    <span class="text-[10px] font-semibold"
-                          style="color:{% if f.validade_cnh < hoje %}#f85149{% elif f.validade_cnh <= limite_alerta_cnh %}#d29922{% else %}#3fb950{% endif %}">
+                    <span class="text-[12px] font-semibold"
+                          style="color:{% if f.validade_cnh < hoje %}var(--red){% elif f.validade_cnh <= limite_alerta_cnh %}var(--yellow){% else %}var(--green){% endif %}">
                         {{ f.validade_cnh|date:"d/m/Y" }}
                     </span>
                 </div>
@@ -113,21 +113,21 @@
             <!-- Dados -->
             <div class="grid grid-cols-2 gap-3 flex-1">
                 <div>
-                    <p class="text-[9px] font-semibold uppercase tracking-wider mb-1" style="color:#484f58">CNH Nº</p>
-                    <p class="text-xs font-semibold" style="color:#c9d1d9">{{ f.numero_cnh }}</p>
+                    <p class="text-[11px] font-medium mb-1" style="color:var(--text-dim)">CNH Nº</p>
+                    <p class="text-xs font-semibold" style="color:var(--text-secondary)">{{ f.numero_cnh }}</p>
                 </div>
                 <div>
-                    <p class="text-[9px] font-semibold uppercase tracking-wider mb-1" style="color:#484f58">CPF</p>
-                    <p class="text-xs font-semibold" style="color:#c9d1d9">{{ f.cpf }}</p>
+                    <p class="text-[11px] font-medium mb-1" style="color:var(--text-dim)">CPF</p>
+                    <p class="text-xs font-semibold" style="color:var(--text-secondary)">{{ f.cpf }}</p>
                 </div>
                 <div class="col-span-2">
-                    <p class="text-[9px] font-semibold uppercase tracking-wider mb-1" style="color:#484f58">Cadastrado por</p>
-                    <p class="text-xs font-medium" style="color:#8b949e">{{ f.cadastrado_por|default:"Admin" }}</p>
+                    <p class="text-[11px] font-medium mb-1" style="color:var(--text-dim)">Cadastrado por</p>
+                    <p class="text-xs font-medium" style="color:var(--text-muted)">{{ f.cadastrado_por|default:"Admin" }}</p>
                 </div>
             </div>
 
             <!-- Footer -->
-            <div class="mt-4 pt-4" style="border-top:1px solid rgba(255,255,255,0.05)">
+            <div class="mt-4 pt-4" style="border-top:1px solid rgba(31,35,40,0.05)">
                 {% if f.cnh_impressa %}
                     <a href="{% url 'funcionario_cnh_download' f.pk %}" target="_blank"
                        class="btn-secondary w-full justify-center text-xs">
@@ -137,7 +137,7 @@
                 {% else %}
                     <button disabled
                             class="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-medium cursor-not-allowed"
-                            style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); color:#30363d">
+                            style="background:rgba(31,35,40,0.03); border:1px solid rgba(31,35,40,0.06); color:var(--border-strong)">
                         <i class="fas fa-ban text-xs"></i>
                         Sem documento
                     </button>
@@ -149,16 +149,16 @@
         <div class="col-span-full py-20">
             <div class="max-w-xs mx-auto text-center">
                 <div class="w-16 h-16 rounded-xl flex items-center justify-center mx-auto mb-4"
-                     style="background:#1c2128; border:1px solid rgba(255,255,255,0.08)">
-                    <i class="fas fa-users text-3xl" style="color:#30363d"></i>
+                     style="background:var(--bg-elevated); border:1px solid rgba(31,35,40,0.08)">
+                    <i class="fas fa-users text-3xl" style="color:var(--border-strong)"></i>
                 </div>
-                <h3 class="text-base font-bold mb-2" style="color:#e6edf3">
+                <h3 class="text-base font-bold mb-2" style="color:var(--text-primary)">
                     {% if request.GET.busca %}Nenhum resultado{% else %}Nenhum colaborador{% endif %}
                 </h3>
-                <p class="text-sm mb-5 leading-relaxed" style="color:#484f58">
+                <p class="text-sm mb-5 leading-relaxed" style="color:var(--text-dim)">
                     {% if request.GET.busca %}
                         Nenhum resultado para "{{ request.GET.busca }}".
-                        <a href="?" class="font-semibold hover:underline" style="color:#388bfd">Limpar</a>
+                        <a href="?" class="font-semibold hover:underline" style="color:var(--blue)">Limpar</a>
                     {% else %}
                         Cadastre motoristas e gestores para registrar inspeções.
                     {% endif %}
@@ -176,9 +176,9 @@
     <!-- ── Paginação ── -->
     {% if is_paginated %}
     <div class="flex flex-col sm:flex-row items-center justify-between mt-8 gap-4">
-        <p class="text-sm" style="color:#484f58">
-            Mostrando <span class="font-semibold" style="color:#8b949e">{{ page_obj.start_index }}–{{ page_obj.end_index }}</span>
-            de <span class="font-semibold" style="color:#8b949e">{{ paginator.count }}</span> colaboradores
+        <p class="text-sm" style="color:var(--text-dim)">
+            Mostrando <span class="font-semibold" style="color:var(--text-muted)">{{ page_obj.start_index }}–{{ page_obj.end_index }}</span>
+            de <span class="font-semibold" style="color:var(--text-muted)">{{ paginator.count }}</span> colaboradores
         </p>
         <nav class="pagination">
             {% if page_obj.has_previous %}

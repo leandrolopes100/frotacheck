@@ -5,29 +5,29 @@
 {% block content %}
 <div class="max-w-xl mx-auto py-20 px-4">
 
-    <div class="rounded-2xl overflow-hidden" style="background:#161b22; border:1px solid rgba(255,255,255,0.08)">
+    <div class="rounded-2xl overflow-hidden" style="background:var(--bg-card); border:1px solid rgba(31,35,40,0.08)">
 
         <div class="p-8 text-center" style="background:rgba(248,81,73,0.08); border-bottom:1px solid rgba(248,81,73,0.15)">
             <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-                 style="background:rgba(248,81,73,0.12); color:#f85149">
+                 style="background:rgba(248,81,73,0.12); color:var(--red)">
                 <i class="fas fa-user-times text-2xl"></i>
             </div>
-            <h2 class="text-xl font-black uppercase tracking-tighter" style="color:#f85149">Confirmar Exclusão</h2>
+            <h2 class="text-xl font-bold" style="color:var(--red)">Confirmar Exclusão</h2>
         </div>
 
         <div class="p-8 text-center">
-            <p class="mb-2 font-medium" style="color:#8b949e">
+            <p class="mb-2 font-medium" style="color:var(--text-muted)">
                 Você está prestes a remover o acesso de:
             </p>
-            <h3 class="text-lg font-black mb-1" style="color:#e6edf3">{{ funcionario.nome_completo }}</h3>
-            <p class="text-[10px] font-black uppercase tracking-widest mb-8" style="color:#484f58">
+            <h3 class="text-lg font-black mb-1" style="color:var(--text-primary)">{{ funcionario.nome_completo }}</h3>
+            <p class="text-[12px] font-semibold mb-8" style="color:var(--text-dim)">
                 CPF: {{ funcionario.cpf }} | Cargo: {{ funcionario.cargo }}
             </p>
 
             <div class="rounded-xl p-4 mb-8 text-left flex gap-3"
                  style="background:rgba(56,139,253,0.08); border:1px solid rgba(56,139,253,0.2)">
-                <i class="fas fa-info-circle mt-1" style="color:#388bfd"></i>
-                <p class="text-[11px] leading-relaxed font-semibold" style="color:#8b949e">
+                <i class="fas fa-info-circle mt-1" style="color:var(--blue)"></i>
+                <p class="text-[12px] leading-relaxed font-semibold" style="color:var(--text-muted)">
                     Esta ação removerá o colaborador do sistema. Os registros de checklists anteriores vinculados a este CPF permanecerão no histórico, mas o acesso do usuário será revogado imediatamente.
                 </p>
             </div>
@@ -36,13 +36,13 @@
                 {% csrf_token %}
 
                 <a href="{% url 'funcionario_list' %}"
-                   class="flex-1 px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all text-center btn-cancel-outline"
-                   style="color:#8b949e">
+                   class="flex-1 px-6 py-3 rounded-xl font-semibold text-sm transition-all text-center btn-cancel-outline"
+                   style="color:var(--text-muted)">
                     Cancelar e Voltar
                 </a>
 
                 <button type="submit"
-                        class="flex-1 px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-all btn-danger-fill">
+                        class="flex-1 px-6 py-3 rounded-xl font-semibold text-sm transition-all btn-danger-fill">
                     Confirmar Exclusão
                 </button>
             </form>
@@ -50,8 +50,8 @@
     </div>
 
     <div class="mt-8 text-center">
-        <p class="text-[10px] font-black uppercase tracking-widest" style="color:#484f58">
-            Precisa de ajuda? <a href="#" class="hover:underline" style="color:#388bfd">Contate o Administrador</a>
+        <p class="text-[12px] font-semibold" style="color:var(--text-dim)">
+            Precisa de ajuda? <a href="#" class="hover:underline" style="color:var(--blue)">Contate o Administrador</a>
         </p>
     </div>
 

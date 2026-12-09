@@ -10,56 +10,56 @@
     <div class="mb-6">
         <div class="flex items-center gap-2 mb-1">
             <a href="{% url 'checklist_list' %}" class="text-xs font-medium transition-colors link-muted">Início</a>
-            <i class="fas fa-chevron-right text-[9px]" style="color:#30363d"></i>
-            <span class="text-xs font-semibold" style="color:#3fb950">Ocorrências</span>
+            <i class="fas fa-chevron-right text-[11px]" style="color:var(--border-strong)"></i>
+            <span class="text-xs font-semibold" style="color:var(--green)">Ocorrências</span>
         </div>
-        <h1 class="text-2xl font-bold tracking-tight" style="color:#e6edf3">Ocorrências de Avarias</h1>
-        <p class="text-sm mt-0.5" style="color:#8b949e">Rastreamento de avarias detectadas nas inspeções.</p>
+        <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary)">Ocorrências de Avarias</h1>
+        <p class="text-sm mt-0.5" style="color:var(--text-muted)">Rastreamento de avarias detectadas nas inspeções.</p>
     </div>
 
     <!-- ── KPIs ── -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="kpi-ocorr grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
         <div class="kpi-card">
             <div class="flex items-center gap-4">
-                <div class="kpi-icon" style="background:rgba(248,81,73,0.12); color:#f85149">
+                <div class="kpi-icon" style="background:rgba(248,81,73,0.12); color:var(--red)">
                     <i class="fas fa-clock"></i>
                 </div>
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider" style="color:#484f58">Aguardando</p>
-                    <p class="text-2xl font-bold" style="color:#e6edf3">{{ total_aguardando }}</p>
+                    <p class="text-sm font-semibold" style="color:var(--text-muted)">Aguardando</p>
+                    <p class="text-2xl font-bold" style="color:var(--text-primary)">{{ total_aguardando }}</p>
                 </div>
             </div>
         </div>
         <div class="kpi-card">
             <div class="flex items-center gap-4">
-                <div class="kpi-icon" style="background:rgba(210,153,34,0.12); color:#d29922">
+                <div class="kpi-icon" style="background:rgba(210,153,34,0.12); color:var(--yellow)">
                     <i class="fas fa-wrench"></i>
                 </div>
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider" style="color:#484f58">Em Reparo</p>
-                    <p class="text-2xl font-bold" style="color:#e6edf3">{{ total_em_reparo }}</p>
+                    <p class="text-sm font-semibold" style="color:var(--text-muted)">Em Reparo</p>
+                    <p class="text-2xl font-bold" style="color:var(--text-primary)">{{ total_em_reparo }}</p>
                 </div>
             </div>
         </div>
         <div class="kpi-card">
             <div class="flex items-center gap-4">
-                <div class="kpi-icon" style="background:rgba(240,136,62,0.12); color:#f0883e">
+                <div class="kpi-icon" style="background:rgba(240,136,62,0.12); color:var(--orange)">
                     <i class="fas fa-triangle-exclamation"></i>
                 </div>
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider" style="color:#484f58">Atrasadas</p>
-                    <p class="text-2xl font-bold" style="color:#e6edf3">{{ total_atrasadas }}</p>
+                    <p class="text-sm font-semibold" style="color:var(--text-muted)">Atrasadas</p>
+                    <p class="text-2xl font-bold" style="color:var(--text-primary)">{{ total_atrasadas }}</p>
                 </div>
             </div>
         </div>
         <div class="kpi-card">
             <div class="flex items-center gap-4">
-                <div class="kpi-icon" style="background:rgba(63,185,80,0.12); color:#3fb950">
+                <div class="kpi-icon" style="background:rgba(63,185,80,0.12); color:var(--green)">
                     <i class="fas fa-circle-check"></i>
                 </div>
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider" style="color:#484f58">Resolvidas</p>
-                    <p class="text-2xl font-bold" style="color:#e6edf3">{{ total_resolvidas }}</p>
+                    <p class="text-sm font-semibold" style="color:var(--text-muted)">Resolvidas</p>
+                    <p class="text-2xl font-bold" style="color:var(--text-primary)">{{ total_resolvidas }}</p>
                 </div>
             </div>
         </div>
@@ -67,33 +67,33 @@
 
     <!-- ── Aviso de filtro padrão ── -->
     {% if filtro_padrao_ativo %}
-    <div class="flex items-center gap-2 mb-4 text-xs font-medium" style="color:#484f58">
+    <div class="flex items-center gap-2 mb-4 text-sm" style="color:var(--text-muted)">
         <i class="fas fa-filter"></i>
         <span>Mostrando apenas ocorrências em aberto, da mais antiga para a mais nova.</span>
-        <a href="?status=" class="font-bold hover:underline" style="color:#388bfd">Ver todas</a>
+        <a href="?status=" class="font-bold hover:underline" style="color:var(--blue)">Ver todas</a>
     </div>
     {% endif %}
 
     <!-- ── Filtros ── -->
     <div class="card p-3 mb-4">
-        <form method="GET" class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3">
+        <form method="GET" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <div class="relative w-full sm:flex-1 sm:min-w-[200px]">
-                <i class="fas fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color:#484f58"></i>
+                <i class="fas fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color:var(--text-dim)"></i>
                 <input type="text" name="busca" value="{{ request.GET.busca }}" placeholder="Filtrar por placa ou modelo..."
                        class="form-input pl-9 text-sm">
             </div>
-            <select name="status" class="form-input w-full sm:w-auto sm:min-w-[170px] text-sm cursor-pointer">
+            <select name="status" class="form-input w-full sm:w-48 sm:flex-none text-sm cursor-pointer">
                 <option value="">Todos os Status</option>
                 <option value="aguardando" {% if request.GET.status == 'aguardando' %}selected{% endif %}>Aguardando Reparo</option>
                 <option value="em_reparo" {% if request.GET.status == 'em_reparo' %}selected{% endif %}>Em Reparo</option>
                 <option value="resolvida" {% if request.GET.status == 'resolvida' %}selected{% endif %}>Resolvida</option>
             </select>
-            <div class="flex gap-2">
+            <div class="flex gap-2 flex-shrink-0">
                 <button type="submit" class="btn-primary text-xs flex-1 sm:flex-initial justify-center">
                     <i class="fas fa-filter"></i> Filtrar
                 </button>
                 {% if request.GET.busca or request.GET.status %}
-                <a href="?" class="btn-secondary text-xs" style="color:#f85149">
+                <a href="?" class="btn-secondary text-xs" style="color:var(--red)">
                     <i class="fas fa-times"></i>
                 </a>
                 {% endif %}
@@ -104,83 +104,59 @@
     <!-- ── Lista de ocorrências ── -->
     <div class="space-y-3">
         {% for oc in ocorrencias %}
-        <div class="card p-5" {% if oc.atrasada %}style="border-color:rgba(240,136,62,0.45)"{% endif %}>
-            <div class="flex flex-col sm:flex-row gap-4 items-start">
-                <!-- Status badge -->
-                <div class="flex-shrink-0 mt-0.5">
-                    {% if oc.status == 'aguardando' %}
-                    <span class="badge badge-danger" style="font-size:10px; padding:6px 12px">
-                        <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:#f85149"></span> Aguardando
-                    </span>
-                    {% elif oc.status == 'em_reparo' %}
-                    <span class="badge badge-warning" style="font-size:10px; padding:6px 12px">
-                        <i class="fas fa-wrench text-[9px]"></i> Em Reparo
-                    </span>
-                    {% else %}
-                    <span class="badge badge-success" style="font-size:10px; padding:6px 12px">
-                        <i class="fas fa-check text-[9px]"></i> Resolvida
-                    </span>
-                    {% endif %}
-                </div>
-
-                <!-- Conteúdo -->
+        <div class="card p-4 sm:p-5" {% if oc.critica and oc.status != 'resolvida' %}style="border-left:4px solid var(--red)"{% elif oc.atrasada %}style="border-left:4px solid var(--orange)"{% endif %}>
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 sm:items-center">
                 <div class="flex-1 min-w-0">
-                    <div class="flex items-center gap-2 mb-1 flex-wrap">
-                        <span class="text-sm font-bold" style="color:#e6edf3">{{ oc.veiculo.modelo }}</span>
-                        <span class="text-xs font-bold px-2 py-0.5 rounded-md tracking-wider"
-                              style="color:#388bfd; background:rgba(56,139,253,0.1); border:1px solid rgba(56,139,253,0.15)">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-base font-bold" style="color:var(--text-primary)">{{ oc.veiculo.modelo }}</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded tracking-wider"
+                              style="color:var(--text-primary); border:1.5px solid var(--text-primary)">
                             {{ oc.veiculo.placa }}
                         </span>
-                        {% if oc.critica %}
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider"
-                              style="color:#f85149; background:rgba(248,81,73,0.1); border:1px solid rgba(248,81,73,0.2)">
-                            <i class="fas fa-triangle-exclamation text-[9px]"></i> Crítica
-                        </span>
+                        {% if oc.status == 'aguardando' %}
+                        <span class="badge badge-danger" style="font-size:12px">Aguardando reparo</span>
+                        {% elif oc.status == 'em_reparo' %}
+                        <span class="badge badge-warning" style="font-size:12px"><i class="fas fa-wrench text-[11px]"></i> Em reparo</span>
+                        {% else %}
+                        <span class="badge badge-success" style="font-size:12px"><i class="fas fa-check text-[11px]"></i> Resolvida</span>
                         {% endif %}
-                        {% if oc.veiculo.bloqueado %}
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider"
-                              style="color:#f0883e; background:rgba(240,136,62,0.1); border:1px solid rgba(240,136,62,0.2)">
-                            <i class="fas fa-lock text-[9px]"></i> Veículo bloqueado
-                        </span>
-                        {% endif %}
-                        {% if oc.atrasada %}
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider"
-                              style="color:#f0883e; background:rgba(240,136,62,0.1); border:1px solid rgba(240,136,62,0.2)">
-                            Atrasada
-                        </span>
+                        {% if oc.status != 'resolvida' %}
+                            {% if oc.veiculo.bloqueado %}
+                            <span class="badge" style="font-size:12px; background:var(--red); color:#fff"><i class="fas fa-lock text-[11px]"></i> Veículo bloqueado</span>
+                            {% elif oc.critica %}
+                            <span class="badge" style="font-size:12px; background:var(--red); color:#fff"><i class="fas fa-triangle-exclamation text-[11px]"></i> Item crítico</span>
+                            {% endif %}
                         {% endif %}
                     </div>
-                    <p class="text-sm font-medium leading-relaxed" style="color:#8b949e">{{ oc.descricao }}</p>
-                    <div class="flex items-center gap-4 mt-2 text-xs font-medium" style="color:#484f58">
-                        <span title="{{ oc.criada_em|date:'d/m/Y H:i' }}"><i class="far fa-calendar mr-1"></i>{{ oc.criada_em|naturaltime }}</span>
+                    <p class="text-sm mt-1.5 leading-relaxed" style="color:var(--text-secondary)">
+                        <span style="color:var(--text-muted)">Avaria em:</span> {{ oc.descricao }}
+                    </p>
+                    <div class="flex items-center flex-wrap gap-x-4 gap-y-1 mt-1.5 text-xs" style="color:var(--text-muted)">
+                        <span title="{{ oc.criada_em|date:'d/m/Y H:i' }}">
+                            <i class="far fa-calendar mr-1"></i>Aberta {{ oc.criada_em|naturaltime }}
+                            {% if oc.atrasada %}<span class="font-semibold" style="color:var(--orange)"> · atrasada</span>{% endif %}
+                        </span>
                         {% if oc.resolvida_por %}<span><i class="fas fa-user-check mr-1"></i>{{ oc.resolvida_por.username }}</span>{% endif %}
                     </div>
                     {% if oc.nota_resolucao %}
                     <p class="mt-2 text-xs font-medium rounded-lg px-3 py-1.5"
-                       style="color:#3fb950; background:rgba(63,185,80,0.08); border:1px solid rgba(63,185,80,0.2)">
+                       style="color:var(--green); background:rgba(26,127,55,0.06); border:1px solid rgba(26,127,55,0.2)">
                         <i class="fas fa-note-sticky mr-1"></i>{{ oc.nota_resolucao }}
                     </p>
                     {% endif %}
                 </div>
 
-                <!-- Ações -->
                 <div class="flex items-center gap-2 flex-shrink-0">
-                    <a href="{% url 'checklist_detail' oc.checklist.pk %}"
-                       class="p-2 rounded-xl transition-all icon-btn icon-btn--blue"
-                       title="Ver inspeção original">
-                        <i class="far fa-eye text-base"></i>
+                    <a href="{% url 'checklist_detail' oc.checklist.pk %}" class="btn-secondary text-xs" title="Ver inspeção original">
+                        <i class="far fa-eye"></i> Inspeção
                     </a>
                     {% if oc.status != 'resolvida' %}
-                    <button type="button" onclick="toggleResolverForm({{ oc.pk }})"
-                            class="p-2 rounded-xl transition-all icon-btn icon-btn--green"
-                            title="Resolver">
-                        <i class="fas fa-check text-base"></i>
-                    </button>
-                    <a href="{% url 'ocorrencia_update' oc.pk %}"
-                       class="p-2 rounded-xl transition-all icon-btn icon-btn--yellow"
-                       title="Atualizar status">
-                        <i class="fas fa-pen text-base"></i>
+                    <a href="{% url 'ocorrencia_update' oc.pk %}" class="btn-secondary text-xs" title="Atualizar status">
+                        <i class="fas fa-pen"></i> Status
                     </a>
+                    <button type="button" onclick="toggleResolverForm({{ oc.pk }})" class="btn-primary text-xs">
+                        <i class="fas fa-check"></i> Resolver
+                    </button>
                     {% endif %}
                 </div>
             </div>
@@ -188,11 +164,11 @@
             {% if oc.status != 'resolvida' %}
             <form method="post" action="{% url 'ocorrencia_update' oc.pk %}"
                   id="resolver-form-{{ oc.pk }}" class="hidden mt-4 pt-4"
-                  style="border-top:1px solid rgba(255,255,255,0.06)">
+                  style="border-top:1px solid var(--border-soft)">
                 {% csrf_token %}
                 <input type="hidden" name="status" value="resolvida">
-                <label class="block text-[10px] font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">
-                    Nota de resolução
+                <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-secondary)">
+                    O que foi feito para resolver?
                 </label>
                 <textarea name="nota_resolucao" rows="2" required
                           placeholder="Descreva o que foi feito para resolver..."></textarea>
@@ -211,10 +187,10 @@
         <div class="card py-20 text-center">
             <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
                  style="background:rgba(63,185,80,0.1)">
-                <i class="fas fa-circle-check text-2xl" style="color:#3fb950"></i>
+                <i class="fas fa-circle-check text-2xl" style="color:var(--green)"></i>
             </div>
-            <p class="text-base font-bold mb-1" style="color:#8b949e">Nenhuma ocorrência encontrada</p>
-            <p class="text-sm" style="color:#484f58">Todos os registros estão em conformidade.</p>
+            <p class="text-base font-bold mb-1" style="color:var(--text-muted)">Nenhuma ocorrência encontrada</p>
+            <p class="text-sm" style="color:var(--text-dim)">Todos os registros estão em conformidade.</p>
         </div>
         {% endfor %}
     </div>
@@ -222,9 +198,9 @@
     <!-- ── Paginação ── -->
     {% if is_paginated %}
     <div class="flex flex-col sm:flex-row items-center justify-between mt-6 gap-4">
-        <p class="text-sm" style="color:#484f58">
-            Mostrando <span class="font-semibold" style="color:#8b949e">{{ page_obj.start_index }}–{{ page_obj.end_index }}</span>
-            de <span class="font-semibold" style="color:#8b949e">{{ paginator.count }}</span>
+        <p class="text-sm" style="color:var(--text-dim)">
+            Mostrando <span class="font-semibold" style="color:var(--text-muted)">{{ page_obj.start_index }}–{{ page_obj.end_index }}</span>
+            de <span class="font-semibold" style="color:var(--text-muted)">{{ paginator.count }}</span>
         </p>
         <nav class="pagination">
             {% if page_obj.has_previous %}
@@ -248,6 +224,10 @@
     {% endif %}
 
 </div>
+
+<style>
+    @media (max-width: 639px) { .kpi-ocorr .kpi-icon { display: none; } .kpi-ocorr .kpi-card { padding: 16px 18px; } }
+</style>
 
 <script>
 function toggleResolverForm(pk) {

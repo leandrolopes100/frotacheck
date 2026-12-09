@@ -8,8 +8,8 @@
     <!-- ── Header ── -->
     <div class="flex items-center justify-between mb-8 print:hidden">
         <div>
-            <h1 class="text-2xl font-bold tracking-tight" style="color:#e6edf3">Gerador de Etiquetas QR Code</h1>
-            <p class="text-sm mt-0.5" style="color:#8b949e">Imprima os QR Codes para colar nos veículos.</p>
+            <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary)">Gerador de Etiquetas QR Code</h1>
+            <p class="text-sm mt-0.5" style="color:var(--text-muted)">Imprima os QR Codes para colar nos veículos.</p>
         </div>
         <button onclick="window.print()" class="btn-primary text-xs">
             <i class="fas fa-print"></i> Imprimir Tudo
@@ -22,33 +22,33 @@
              style="background:white; border-color:#e2e8f0; color:#0f172a">
 
             <div class="flex items-center justify-center gap-2 mb-4">
-                <div class="w-6 h-6 rounded-lg flex items-center justify-center text-white text-[10px]"
-                     style="background:linear-gradient(135deg,#238636,#196c2e)">
+                <div class="w-6 h-6 rounded-lg flex items-center justify-center text-white text-[12px]"
+                     style="background:linear-gradient(135deg,var(--green-strong),var(--green-strong))">
                     <i class="fas fa-truck-fast"></i>
                 </div>
-                <span class="font-black tracking-tighter text-sm" style="color:#0f172a">FROTA<span style="color:#238636;font-weight:300">CHECK</span></span>
+                <span class="font-black tracking-tighter text-sm" style="color:#0f172a">FROTA<span style="color:var(--green-strong);font-weight:300">CHECK</span></span>
             </div>
 
             <div class="rounded-2xl p-4 mb-4" style="background:#f8fafc">
                 <img src="{% url 'veiculo_qrcode' veiculo.id %}" class="w-40 h-40 mx-auto" alt="QR Code {{ veiculo.placa }}">
             </div>
 
-            <p class="text-[10px] font-black uppercase tracking-widest mb-1" style="color:#94a3b8">Identificação</p>
+            <p class="text-[12px] font-black uppercase tracking-widest mb-1" style="color:#94a3b8">Identificação</p>
             <h3 class="text-xl font-black mb-1" style="color:#0f172a">{{ veiculo.placa }}</h3>
             <p class="text-xs font-bold mb-4" style="color:#475569">{{ veiculo.marca }} {{ veiculo.modelo }}</p>
 
-            <div class="p-2 rounded-xl text-[8px] font-bold leading-tight uppercase tracking-wider" style="background:#f1f5f9; color:#64748b">
+            <div class="p-2 rounded-xl text-[10px] font-bold leading-tight uppercase tracking-wider" style="background:#f1f5f9; color:#64748b">
                 Aponte a câmera para<br>iniciar a inspeção
             </div>
         </div>
         {% empty %}
-        <p class="font-bold" style="color:#484f58">Nenhum veículo cadastrado.</p>
+        <p class="font-bold" style="color:var(--text-dim)">Nenhum veículo cadastrado.</p>
         {% endfor %}
     </div>
 </div>
 
 <style>
-    .etiqueta-card:hover { border-color: #3fb950 !important; box-shadow: 0 4px 20px rgba(63,185,80,0.15); }
+    .etiqueta-card:hover { border-color: var(--green) !important; box-shadow: 0 4px 20px rgba(63,185,80,0.15); }
     @media print {
         aside, header, .print\:hidden { display: none !important; }
         main, .md\:pl-72 { padding: 0 !important; margin: 0 !important; }

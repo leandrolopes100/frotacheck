@@ -33,9 +33,9 @@ def _validar_renavam(renavam: str) -> bool:
     digito = 0 if resto < 2 else 11 - resto
     return digito == int(renavam[10])
 
-_INPUT = 'mt-1 block w-full rounded-xl border-slate-300 p-3 border bg-slate-50/50 text-sm font-semibold focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 outline-none transition'
+_INPUT = 'mt-1 block w-full rounded-xl border-slate-300 p-3 border bg-white text-sm focus:border-green-700 focus:ring-2 focus:ring-green-700/10 outline-none transition'
 _SELECT = _INPUT
-_FILE = 'mt-1 block w-full text-sm text-slate-500 file:rounded-xl file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-blue-700 file:font-semibold'
+_FILE = 'mt-1 block w-full text-sm text-slate-500 file:rounded-xl file:border-0 file:bg-slate-100 file:px-4 file:py-2 file:text-slate-800 file:font-semibold file:cursor-pointer'
 
 
 # ── CHECKLIST ─────────────────────────────────────────────────────────────────

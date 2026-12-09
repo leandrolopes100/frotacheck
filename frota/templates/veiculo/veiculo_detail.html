@@ -18,12 +18,20 @@
             <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
             Voltar à frota
         </a>
-        <div class="flex items-center gap-4">
-            <h1 class="text-3xl font-bold tracking-tight" style="color:#e6edf3">{{ veiculo.marca }} {{ veiculo.modelo }}</h1>
-            <span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest rounded"
-                  style="color:#388bfd; background:rgba(56,139,253,0.1); border:1px solid rgba(56,139,253,0.2)">
+        <div class="flex items-center flex-wrap gap-3">
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color:var(--text-primary)">{{ veiculo.marca }} {{ veiculo.modelo }}</h1>
+            <span class="px-2.5 py-1 text-sm font-bold uppercase tracking-widest rounded-md"
+                  style="color:var(--text-primary); border:1.5px solid var(--text-primary)">
                 {{ veiculo.placa }}
             </span>
+            {% if veiculo.ativo %}
+            <span class="badge badge-success" style="font-size:12px"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--green)"></span> Ativo</span>
+            {% else %}
+            <span class="badge badge-neutral" style="font-size:12px">Inativo</span>
+            {% endif %}
+            {% if veiculo.bloqueado %}
+            <span class="badge" style="font-size:12px; background:var(--red); color:#fff"><i class="fas fa-lock text-[11px]"></i> Bloqueado</span>
+            {% endif %}
         </div>
     </div>
 
@@ -32,53 +40,81 @@
         <!-- ── Left: Main content ── -->
         <div class="md:col-span-2 space-y-6">
 
-            <!-- Foto -->
-            <div class="rounded-xl aspect-video overflow-hidden"
-                 style="background:#1c2128; border:1px solid rgba(255,255,255,0.08)">
-                {% if veiculo.foto %}
-                    <img src="{{ veiculo.foto.url }}" class="w-full h-full object-cover">
-                {% else %}
-                    <div class="w-full h-full flex flex-col items-center justify-center gap-2" style="color:#484f58">
-                        <i class="fas fa-car text-3xl"></i>
-                        <span class="text-[10px] uppercase font-bold tracking-widest">Sem imagem</span>
-                    </div>
-                {% endif %}
+            {% if veiculo.foto %}
+            <div class="foto-veiculo rounded-xl aspect-[16/7] overflow-hidden" style="background:var(--bg-elevated); border:1px solid var(--border)">
+                <img src="{{ veiculo.foto.url }}" class="w-full h-full object-cover" alt="" onerror="this.closest('.foto-veiculo').remove()">
             </div>
+            {% endif %}
 
-            <!-- Info box -->
-            <div class="rounded-xl p-5 flex gap-4 items-start"
-                 style="background:rgba(56,139,253,0.08); border:1px solid rgba(56,139,253,0.2)">
-                <i class="fas fa-info-circle text-lg mt-0.5" style="color:#388bfd"></i>
-                <div>
-                    <h3 class="font-bold text-sm mb-1" style="color:#388bfd">Status Patrimonial</h3>
-                    <p class="text-sm leading-relaxed" style="color:#8b949e">
-                        Este veículo, fabricado em <strong style="color:#c9d1d9">{{ veiculo.ano }}</strong>, possui um valor de mercado (FIPE) atual de
-                        <strong style="color:#c9d1d9">R$ {{ veiculo.fipe|default_if_none:"0.00"|intcomma }}</strong>.
-                        Mantenha a documentação e as informações atualizadas para preservar o valor do ativo.
-                    </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="card p-4">
+                    <p class="text-xs font-semibold" style="color:var(--text-muted)">Último KM</p>
+                    <p class="text-lg font-bold mt-1" style="color:var(--text-primary)">{% if ultimo_km %}{{ ultimo_km|intcomma }} km{% else %}—{% endif %}</p>
+                </div>
+                <div class="card p-4">
+                    <p class="text-xs font-semibold" style="color:var(--text-muted)">Ocorrências abertas</p>
+                    <p class="text-lg font-bold mt-1" style="color:{% if total_ocorrencias_abertas %}var(--red){% else %}var(--green){% endif %}">{{ total_ocorrencias_abertas }}</p>
+                </div>
+                <div class="card p-4">
+                    <p class="text-xs font-semibold" style="color:var(--text-muted)">Valor FIPE</p>
+                    <p class="text-lg font-bold mt-1" style="color:var(--text-primary)">{% if veiculo.fipe %}R$ {{ veiculo.fipe|intcomma }}{% else %}—{% endif %}</p>
+                </div>
+                <div class="card p-4">
+                    <p class="text-xs font-semibold" style="color:var(--text-muted)">Último abastecimento</p>
+                    {% if ultimo_abastecimento %}
+                    <p class="text-lg font-bold mt-1" style="color:var(--text-primary)">{{ ultimo_abastecimento.data|date:"d/m/Y" }}</p>
+                    <p class="text-xs" style="color:var(--text-muted)">{{ ultimo_abastecimento.litros|floatformat:1 }} L · R$ {{ ultimo_abastecimento.valor_total|intcomma }}</p>
+                    {% else %}
+                    <p class="text-lg font-bold mt-1" style="color:var(--text-primary)">—</p>
+                    {% endif %}
                 </div>
             </div>
 
-            <!-- Especificações -->
             <div class="card overflow-hidden">
-                <div class="px-6 py-4 text-[11px] font-bold uppercase tracking-widest"
-                     style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06); color:#484f58">
-                    Especificações Técnicas
+                <div class="px-5 py-3.5 flex items-center justify-between" style="border-bottom:1px solid var(--border-soft)">
+                    <h3 class="text-base font-semibold" style="color:var(--text-primary)">Últimas inspeções</h3>
+                    <a href="{% url 'checklist_list' %}?veiculo={{ veiculo.placa }}" class="text-sm font-semibold link-accent-hover">Ver todas</a>
                 </div>
-                <div style="border-top:none">
-                    <div class="px-6 py-4 flex justify-between" style="border-bottom:1px solid rgba(255,255,255,0.05)">
-                        <span class="text-sm" style="color:#8b949e">Renavam</span>
-                        <span class="text-sm font-bold font-mono" style="color:#e6edf3">{{ veiculo.renavam }}</span>
+                {% for c in ultimas_inspecoes %}
+                <a href="{% url 'checklist_detail' c.pk %}" class="flex items-center gap-3 px-5 py-3 row-hover-fill" style="border-bottom:1px solid var(--border-soft)">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold" style="color:var(--text-primary)">{{ c.data_realizada|date:"d/m/Y H:i" }} · {{ c.get_tipo_display }}</p>
+                        <p class="text-xs" style="color:var(--text-muted)">{{ c.motorista.nome_completo|default:"—" }} · {{ c.km_atual|intcomma }} km</p>
                     </div>
-                    <div class="px-6 py-4 flex justify-between" style="border-bottom:1px solid rgba(255,255,255,0.05)">
-                        <span class="text-sm" style="color:#8b949e">Valor FIPE</span>
-                        <span class="text-sm font-bold" style="color:#3fb950">R$ {{ veiculo.fipe|default_if_none:"0.00"|intcomma }}</span>
-                    </div>
-                    <div class="px-6 py-4 flex justify-between">
-                        <span class="text-sm" style="color:#8b949e">Criado em</span>
-                        <span class="text-sm font-bold" style="color:#c9d1d9">{{ veiculo.criado_em }}</span>
-                    </div>
+                    {% if c.tem_avaria %}
+                    <span class="badge badge-danger" style="font-size:12px"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--red)"></span> Avaria</span>
+                    {% else %}
+                    <span class="badge badge-success" style="font-size:12px"><i class="fas fa-check text-[11px]"></i> Conforme</span>
+                    {% endif %}
+                    <i class="fas fa-chevron-right text-xs" style="color:var(--text-muted)"></i>
+                </a>
+                {% empty %}
+                <p class="px-5 py-4 text-sm" style="color:var(--text-muted)">Nenhuma inspeção registrada para este veículo.</p>
+                {% endfor %}
+            </div>
+
+            <div class="card overflow-hidden">
+                <div class="px-5 py-3.5" style="border-bottom:1px solid var(--border-soft)">
+                    <h3 class="text-base font-semibold" style="color:var(--text-primary)">Dados do veículo</h3>
                 </div>
+                <dl class="grid grid-cols-1 sm:grid-cols-2">
+                    <div class="px-5 py-3 flex justify-between gap-3" style="border-bottom:1px solid var(--border-soft)">
+                        <dt class="text-sm" style="color:var(--text-muted)">Renavam</dt>
+                        <dd class="text-sm font-semibold font-mono" style="color:var(--text-primary)">{{ veiculo.renavam }}</dd>
+                    </div>
+                    <div class="px-5 py-3 flex justify-between gap-3" style="border-bottom:1px solid var(--border-soft)">
+                        <dt class="text-sm" style="color:var(--text-muted)">Ano</dt>
+                        <dd class="text-sm font-semibold" style="color:var(--text-primary)">{{ veiculo.ano }}</dd>
+                    </div>
+                    <div class="px-5 py-3 flex justify-between gap-3" style="border-bottom:1px solid var(--border-soft)">
+                        <dt class="text-sm" style="color:var(--text-muted)">Cadastrado em</dt>
+                        <dd class="text-sm font-semibold" style="color:var(--text-primary)">{{ veiculo.criado_em|date:"d/m/Y H:i" }}</dd>
+                    </div>
+                    <div class="px-5 py-3 flex justify-between gap-3" style="border-bottom:1px solid var(--border-soft)">
+                        <dt class="text-sm" style="color:var(--text-muted)">Última atualização</dt>
+                        <dd class="text-sm font-semibold" style="color:var(--text-primary)">{{ veiculo.atualizado_em|date:"d/m/Y H:i" }}</dd>
+                    </div>
+                </dl>
             </div>
         </div>
 
@@ -89,29 +125,32 @@
             {% if veiculo.bloqueado %}
             <div class="rounded-xl p-4" style="background:rgba(248,81,73,0.08); border:1px solid rgba(248,81,73,0.2)">
                 <div class="flex items-center gap-2 mb-2">
-                    <i class="fas fa-lock" style="color:#f85149"></i>
-                    <span class="text-xs font-bold uppercase tracking-wider" style="color:#f85149">Bloqueado para Despacho</span>
+                    <i class="fas fa-lock" style="color:var(--red)"></i>
+                    <span class="text-sm font-semibold" style="color:var(--red)">Bloqueado para despacho</span>
                 </div>
-                <p class="text-xs font-medium mb-3" style="color:#8b949e">{{ veiculo.motivo_bloqueio|default:"Motivo não informado." }}</p>
+                <p class="text-xs font-semibold mb-1" style="color:var(--text-secondary)">
+                    {% if veiculo.bloqueio_automatico %}Bloqueio automático: item crítico reprovado na inspeção. Libera sozinho quando a ocorrência for resolvida.{% else %}Bloqueio manual feito pelo gestor.{% endif %}
+                </p>
+                <p class="text-xs font-medium mb-3" style="color:var(--text-muted)">{{ veiculo.motivo_bloqueio|default:"Motivo não informado." }}</p>
                 <form action="{% url 'veiculo_bloqueio' veiculo.pk %}" method="POST">
                     {% csrf_token %}
                     <input type="hidden" name="action" value="liberar">
                     <button type="submit"
-                            class="w-full py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all btn-danger-fill">
+                            class="w-full py-2 rounded-lg text-sm font-semibold transition-all btn-danger-fill">
                         <i class="fas fa-lock-open mr-1"></i> Liberar Veículo
                     </button>
                 </form>
             </div>
             {% else %}
             <div class="card p-4">
-                <p class="text-xs font-bold uppercase tracking-wider mb-3" style="color:#484f58">Bloquear Despacho</p>
+                <p class="text-sm font-semibold mb-3" style="color:var(--text-primary)">Bloquear despacho</p>
                 <form action="{% url 'veiculo_bloqueio' veiculo.pk %}" method="POST" class="space-y-2">
                     {% csrf_token %}
                     <input type="hidden" name="action" value="bloquear">
                     <input type="text" name="motivo" placeholder="Motivo do bloqueio..." class="form-input text-xs">
                     <button type="submit"
-                            class="w-full py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all btn-outline-red"
-                            style="color:#f85149; border:1px solid rgba(248,81,73,0.2)">
+                            class="w-full py-2 rounded-lg text-sm font-semibold transition-all btn-outline-red"
+                            style="color:var(--red); border:1px solid rgba(248,81,73,0.2)">
                         <i class="fas fa-lock mr-1"></i> Bloquear Veículo
                     </button>
                 </form>
@@ -123,73 +162,73 @@
                 <form action="{% url 'alternar_status' veiculo.pk %}" method="POST">
                     {% csrf_token %}
                     <button type="submit"
-                            class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all btn-neutral-outline"
-                            style="background:rgba(255,255,255,0.06); color:#c9d1d9; border:1px solid rgba(255,255,255,0.1)">
+                            class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-semibold transition-all btn-neutral-outline"
+                            style="background:rgba(31,35,40,0.06); color:var(--text-secondary); border:1px solid rgba(31,35,40,0.1)">
                         <i class="fas fa-power-off"></i>
                         {% if veiculo.ativo %}Desativar{% else %}Ativar{% endif %} Veículo
                     </button>
                 </form>
                 <a href="{% url 'veiculo_update' veiculo.pk %}"
-                   class="btn-primary flex items-center justify-center gap-2 w-full py-2.5 text-xs font-bold uppercase tracking-wider">
+                   class="btn-primary flex items-center justify-center gap-2 w-full py-2.5 text-sm font-bold">
                     <i class="fas fa-pen"></i> Editar Cadastro
                 </a>
                 <a href="{% url 'ordem_manutencao_add' %}?veiculo={{ veiculo.pk }}"
-                   class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all pill-hover-yellow"
-                   style="background:rgba(210,153,34,0.12); color:#d29922; border:1px solid rgba(210,153,34,0.2)">
+                   class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-semibold transition-all pill-hover-yellow"
+                   style="background:rgba(210,153,34,0.12); color:var(--yellow); border:1px solid rgba(210,153,34,0.2)">
                     <i class="fas fa-wrench"></i> Nova Ordem de Manutenção
                 </a>
                 <a href="{% url 'veiculo_delete' veiculo.pk %}"
-                   class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all btn-outline-red"
-                   style="color:#f85149; border:1px solid rgba(248,81,73,0.2)">
+                   class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-semibold transition-all btn-outline-red"
+                   style="color:var(--red); border:1px solid rgba(248,81,73,0.2)">
                     <i class="fas fa-trash"></i> Excluir
                 </a>
             </div>
 
             <!-- Documentos -->
             <div class="card p-4">
-                <p class="text-xs font-bold uppercase tracking-wider mb-3" style="color:#484f58">Documentos</p>
+                <p class="text-sm font-semibold mb-3" style="color:var(--text-dim)">Documentos</p>
                 <div class="space-y-2">
 
                     <!-- CRLV -->
                     <div class="flex items-center justify-between p-2.5 rounded-lg"
-                         style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07)">
-                        <span class="text-xs font-bold" style="color:#8b949e">CRLV</span>
+                         style="background:rgba(31,35,40,0.03); border:1px solid rgba(31,35,40,0.07)">
+                        <span class="text-xs font-bold" style="color:var(--text-muted)">CRLV</span>
                         {% if veiculo.vencimento_crlv %}
                             {% if crlv_vencido %}
-                            <span class="badge badge-danger" style="font-size:9px">Vencido {{ veiculo.vencimento_crlv|date:"d/m/Y" }}</span>
+                            <span class="badge badge-danger" style="font-size:11px">Vencido {{ veiculo.vencimento_crlv|date:"d/m/Y" }}</span>
                             {% elif crlv_vencendo %}
-                            <span class="badge badge-warning" style="font-size:9px">Vence {{ veiculo.vencimento_crlv|date:"d/m/Y" }}</span>
+                            <span class="badge badge-warning" style="font-size:11px">Vence {{ veiculo.vencimento_crlv|date:"d/m/Y" }}</span>
                             {% else %}
-                            <span class="badge badge-success" style="font-size:9px">OK — {{ veiculo.vencimento_crlv|date:"d/m/Y" }}</span>
+                            <span class="badge badge-success" style="font-size:11px">OK — {{ veiculo.vencimento_crlv|date:"d/m/Y" }}</span>
                             {% endif %}
                         {% else %}
-                            <span class="text-[10px] font-bold" style="color:#484f58">Não informado</span>
+                            <span class="text-[12px] font-bold" style="color:var(--text-dim)">Não informado</span>
                         {% endif %}
                     </div>
 
                     <!-- Seguro -->
                     <div class="flex items-center justify-between p-2.5 rounded-lg"
-                         style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07)">
-                        <span class="text-xs font-bold" style="color:#8b949e">Seguro</span>
+                         style="background:rgba(31,35,40,0.03); border:1px solid rgba(31,35,40,0.07)">
+                        <span class="text-xs font-bold" style="color:var(--text-muted)">Seguro</span>
                         {% if veiculo.vencimento_seguro %}
                             {% if seguro_vencido %}
-                            <span class="badge badge-danger" style="font-size:9px">Vencido {{ veiculo.vencimento_seguro|date:"d/m/Y" }}</span>
+                            <span class="badge badge-danger" style="font-size:11px">Vencido {{ veiculo.vencimento_seguro|date:"d/m/Y" }}</span>
                             {% elif seguro_vencendo %}
-                            <span class="badge badge-warning" style="font-size:9px">Vence {{ veiculo.vencimento_seguro|date:"d/m/Y" }}</span>
+                            <span class="badge badge-warning" style="font-size:11px">Vence {{ veiculo.vencimento_seguro|date:"d/m/Y" }}</span>
                             {% else %}
-                            <span class="badge badge-success" style="font-size:9px">OK — {{ veiculo.vencimento_seguro|date:"d/m/Y" }}</span>
+                            <span class="badge badge-success" style="font-size:11px">OK — {{ veiculo.vencimento_seguro|date:"d/m/Y" }}</span>
                             {% endif %}
                         {% else %}
-                            <span class="text-[10px] font-bold" style="color:#484f58">Não informado</span>
+                            <span class="text-[12px] font-bold" style="color:var(--text-dim)">Não informado</span>
                         {% endif %}
                     </div>
 
                     <!-- Revisão KM -->
                     {% if veiculo.km_proxima_revisao %}
                     <div class="flex items-center justify-between p-2.5 rounded-lg"
-                         style="background:{% if alerta_km_revisao %}rgba(210,153,34,0.08){% else %}rgba(255,255,255,0.03){% endif %}; border:1px solid {% if alerta_km_revisao %}rgba(210,153,34,0.2){% else %}rgba(255,255,255,0.07){% endif %}">
-                        <span class="text-xs font-bold" style="color:#8b949e">Revisão</span>
-                        <span class="text-[10px] font-bold" style="color:{% if alerta_km_revisao %}#d29922{% else %}#484f58{% endif %}">
+                         style="background:{% if alerta_km_revisao %}rgba(210,153,34,0.08){% else %}rgba(31,35,40,0.03){% endif %}; border:1px solid {% if alerta_km_revisao %}rgba(210,153,34,0.2){% else %}rgba(31,35,40,0.07){% endif %}">
+                        <span class="text-xs font-bold" style="color:var(--text-muted)">Revisão</span>
+                        <span class="text-[12px] font-bold" style="color:{% if alerta_km_revisao %}var(--yellow){% else %}var(--text-dim){% endif %}">
                             {% if alerta_km_revisao %}<i class="fas fa-exclamation-triangle mr-1"></i>{% endif %}
                             {{ veiculo.km_proxima_revisao|intcomma }} km
                         </span>
@@ -200,9 +239,9 @@
                     {% if veiculo.documento_impresso %}
                     <a href="{% url 'veiculo_documento_download' veiculo.pk %}" target="_blank"
                        class="flex items-center gap-2 p-2.5 rounded-lg transition-all border-hover-blue"
-                       style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07)">
-                        <i class="fas fa-file-pdf" style="color:#f85149"></i>
-                        <span class="text-xs font-bold" style="color:#c9d1d9">Visualizar CRLV (PDF)</span>
+                       style="background:rgba(31,35,40,0.03); border:1px solid rgba(31,35,40,0.07)">
+                        <i class="fas fa-file-pdf" style="color:var(--red)"></i>
+                        <span class="text-xs font-bold" style="color:var(--text-secondary)">Visualizar CRLV (PDF)</span>
                     </a>
                     {% endif %}
                 </div>
@@ -212,16 +251,16 @@
             {% if total_ocorrencias_abertas > 0 %}
             <div class="rounded-xl p-4" style="background:rgba(248,81,73,0.08); border:1px solid rgba(248,81,73,0.2)">
                 <div class="flex items-center justify-between mb-3">
-                    <p class="text-xs font-bold uppercase tracking-wider" style="color:#f85149">{{ total_ocorrencias_abertas }} Ocorrência{{ total_ocorrencias_abertas|pluralize }} Aberta{{ total_ocorrencias_abertas|pluralize }}</p>
+                    <p class="text-sm font-semibold" style="color:var(--red)">{{ total_ocorrencias_abertas }} Ocorrência{{ total_ocorrencias_abertas|pluralize }} Aberta{{ total_ocorrencias_abertas|pluralize }}</p>
                     <a href="{% url 'ocorrencias_list' %}?veiculo={{ veiculo.placa }}"
-                       class="text-[10px] font-bold uppercase tracking-wider hover:underline"
-                       style="color:#f85149">Ver todas →</a>
+                       class="text-[12px] font-semibold hover:underline"
+                       style="color:var(--red)">Ver todas →</a>
                 </div>
                 {% for oc in ocorrencias_abertas %}
                 <div class="flex items-center justify-between py-2" style="border-top:1px solid rgba(248,81,73,0.15)">
-                    <p class="text-xs font-medium truncate flex-1 mr-2" style="color:#8b949e">{{ oc.descricao|truncatechars:40 }}</p>
-                    <span class="badge flex-shrink-0" style="font-size:9px;
-                        {% if oc.status == 'aguardando' %}background:rgba(248,81,73,0.12);color:#f85149{% else %}background:rgba(210,153,34,0.12);color:#d29922{% endif %}">
+                    <p class="text-xs font-medium truncate flex-1 mr-2" style="color:var(--text-muted)">{{ oc.descricao|truncatechars:40 }}</p>
+                    <span class="badge flex-shrink-0" style="font-size:11px;
+                        {% if oc.status == 'aguardando' %}background:rgba(248,81,73,0.12);color:var(--red){% else %}background:rgba(210,153,34,0.12);color:var(--yellow){% endif %}">
                         {{ oc.get_status_display }}
                     </span>
                 </div>
@@ -237,10 +276,9 @@
     <div class="card p-6 mt-6">
         <div class="flex items-center justify-between mb-5">
             <div>
-                <p class="text-[10px] uppercase font-bold tracking-[0.2em]" style="color:#484f58">Histórico</p>
-                <h3 class="text-base font-bold" style="color:#e6edf3">Evolução da Quilometragem</h3>
+                <h3 class="text-base font-bold" style="color:var(--text-primary)">Evolução da Quilometragem</h3>
             </div>
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(56,139,253,0.12); color:#388bfd">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(56,139,253,0.12); color:var(--blue)">
                 <i class="fas fa-tachometer-alt"></i>
             </div>
         </div>
@@ -259,11 +297,11 @@
                 datasets: [{
                     label: 'KM',
                     data: JSON.parse(document.getElementById('km-data-data').textContent),
-                    borderColor: '#388bfd',
+                    borderColor: '#0969da',
                     backgroundColor: 'rgba(56,139,253,0.08)',
                     fill: true,
                     tension: 0.4,
-                    pointBackgroundColor: '#388bfd',
+                    pointBackgroundColor: '#0969da',
                     pointRadius: 4,
                     pointHoverRadius: 6,
                     borderWidth: 2,
@@ -275,14 +313,14 @@
                 scales: {
                     x: {
                         grid: { display: false },
-                        ticks: { font: { weight: '700', size: 11 }, color: '#484f58' }
+                        ticks: { font: { weight: '700', size: 11 }, color: '#656d76' }
                     },
                     y: {
                         beginAtZero: false,
-                        grid: { color: 'rgba(255,255,255,0.06)' },
+                        grid: { color: 'rgba(31,35,40,0.06)' },
                         ticks: {
                             font: { size: 11 },
-                            color: '#484f58',
+                            color: '#656d76',
                             callback: (v) => v.toLocaleString('pt-BR') + ' km'
                         }
                     }
@@ -295,21 +333,21 @@
 
     <!-- ── QR Code ── -->
     <div class="card p-8 mt-6 text-center">
-        <p class="text-[10px] font-bold uppercase tracking-[0.2em] mb-6" style="color:#484f58">QR Code de Inspeção</p>
+        <p class="text-base font-semibold mb-6" style="color:var(--text-primary)">QR Code de Inspeção</p>
 
-        <div class="inline-block p-6 rounded-[2rem] mb-6" style="background:white; border:1px solid rgba(255,255,255,0.1)">
+        <div class="inline-block p-6 rounded-[2rem] mb-6" style="background:white; border:1px solid rgba(31,35,40,0.1)">
             <img src="{% url 'veiculo_qrcode' veiculo.id %}"
                  alt="QR Code {{ veiculo.placa }}"
                  class="w-48 h-48 object-contain">
         </div>
 
-        <h3 class="text-2xl font-bold mb-2" style="color:#e6edf3">{{ veiculo.placa }}</h3>
-        <p class="text-sm font-bold mb-6 px-4" style="color:#484f58">
+        <h3 class="text-2xl font-bold mb-2" style="color:var(--text-primary)">{{ veiculo.placa }}</h3>
+        <p class="text-sm font-bold mb-6 px-4" style="color:var(--text-dim)">
             Aponte a câmera para iniciar um novo checklist deste veículo.
         </p>
 
         <a href="{% url 'etiquetas_list' %}"
-           class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-colors link-accent-hover">
+           class="inline-flex items-center gap-2 text-sm font-semibold transition-colors link-accent-hover">
             <i class="fas fa-print"></i> Ir para central de etiquetas
         </a>
     </div>

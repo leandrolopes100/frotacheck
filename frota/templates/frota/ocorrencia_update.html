@@ -9,10 +9,10 @@
         <div>
             <div class="flex items-center gap-2 mb-1">
                 <a href="{% url 'ocorrencias_list' %}" class="text-xs font-medium transition-colors link-muted">Ocorrências</a>
-                <i class="fas fa-chevron-right text-[9px]" style="color:#30363d"></i>
-                <span class="text-xs font-semibold" style="color:#3fb950">Atualizar</span>
+                <i class="fas fa-chevron-right text-[11px]" style="color:var(--border-strong)"></i>
+                <span class="text-xs font-semibold" style="color:var(--green)">Atualizar</span>
             </div>
-            <h1 class="text-2xl font-bold tracking-tight" style="color:#e6edf3">Atualizar Ocorrência</h1>
+            <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary)">Atualizar Ocorrência</h1>
         </div>
         <a href="{% url 'ocorrencias_list' %}"
            class="w-9 h-9 flex items-center justify-center rounded-xl transition-colors icon-btn--back">
@@ -23,18 +23,18 @@
     <!-- Resumo -->
     <div class="card p-5 mb-6">
         <div class="flex items-center gap-3 mb-3">
-            <span class="text-sm font-bold" style="color:#e6edf3">{{ object.veiculo.modelo }}</span>
-            <span class="badge badge-info" style="font-size:10px">{{ object.veiculo.placa }}</span>
+            <span class="text-sm font-bold" style="color:var(--text-primary)">{{ object.veiculo.modelo }}</span>
+            <span class="badge badge-info" style="font-size:12px">{{ object.veiculo.placa }}</span>
         </div>
         <div class="mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider block mb-1" style="color:#484f58">Itens com Avaria</span>
-            <p class="text-sm font-medium" style="color:#8b949e">{{ object.descricao }}</p>
+            <span class="text-sm font-semibold block mb-1" style="color:var(--text-dim)">Itens com Avaria</span>
+            <p class="text-sm font-medium" style="color:var(--text-muted)">{{ object.descricao }}</p>
         </div>
-        <div class="flex items-center gap-4 text-xs" style="color:#484f58">
+        <div class="flex items-center gap-4 text-xs" style="color:var(--text-dim)">
             <span><i class="far fa-calendar mr-1"></i>{{ object.criada_em|date:"d/m/Y H:i" }}</span>
             <a href="{% url 'checklist_detail' object.checklist.pk %}"
                class="font-bold hover:underline transition-colors"
-               style="color:#388bfd">
+               style="color:var(--blue)">
                 <i class="fas fa-clipboard-list mr-1"></i> Ver inspeção original
             </a>
         </div>
@@ -45,30 +45,30 @@
 
         {% if form.errors %}
         <div class="alert-item alert-danger">
-            <i class="fas fa-circle-exclamation flex-shrink-0" style="color:#f85149"></i>
-            <p class="text-sm font-bold" style="color:#f85149">Corrija os erros antes de continuar.</p>
+            <i class="fas fa-circle-exclamation flex-shrink-0" style="color:var(--red)"></i>
+            <p class="text-sm font-bold" style="color:var(--red)">Corrija os erros antes de continuar.</p>
         </div>
         {% endif %}
 
         <div class="card overflow-hidden">
-            <div class="px-6 py-4" style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06)">
-                <span class="text-xs font-bold uppercase tracking-widest" style="color:#484f58">Atualizar Status</span>
+            <div class="px-6 py-4" style="background:rgba(31,35,40,0.02); border-bottom:1px solid rgba(31,35,40,0.06)">
+                <span class="text-sm font-semibold" style="color:var(--text-dim)">Atualizar Status</span>
             </div>
             <div class="p-6 space-y-5">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Novo Status</label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Novo Status</label>
                     {{ form.status }}
-                    {% if form.status.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.status.errors.0 }}</p>{% endif %}
+                    {% if form.status.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.status.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Nota de Resolução</label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Nota de Resolução</label>
                     {{ form.nota_resolucao }}
-                    {% if form.nota_resolucao.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.nota_resolucao.errors.0 }}</p>{% endif %}
+                    {% if form.nota_resolucao.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.nota_resolucao.errors.0 }}</p>{% endif %}
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn-primary w-full py-4 justify-center text-xs uppercase tracking-widest">
+        <button type="submit" class="btn-primary w-full py-4 justify-center text-sm">
             <i class="fas fa-check mr-2"></i>Salvar Atualização
         </button>
     </form>
@@ -77,17 +77,17 @@
 <style>
 select, textarea {
     width: 100% !important;
-    background-color: #0d1117 !important;
-    border: 1px solid rgba(255,255,255,0.12) !important;
+    background-color: var(--bg-input) !important;
+    border: 1px solid var(--border-input) !important;
     border-radius: .75rem !important;
     padding: .75rem !important;
     font-size: .875rem !important;
-    font-weight: 500 !important;
-    color: #e6edf3 !important;
+    font-weight: 400 !important;
+    color: var(--text-primary) !important;
     outline: none !important;
 }
 select:focus, textarea:focus {
-    border-color: #3fb950 !important;
+    border-color: var(--green) !important;
     box-shadow: 0 0 0 3px rgba(63,185,80,0.12) !important;
 }
 </style>

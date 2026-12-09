@@ -23,13 +23,13 @@
     <!-- ── Profile card ── -->
     <div class="card p-8 mb-6 flex items-center gap-6">
         <div class="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold flex-shrink-0"
-             style="background:rgba(163,113,247,0.12); color:#a371f7; border:1px solid rgba(163,113,247,0.2)">
+             style="background:rgba(163,113,247,0.12); color:var(--purple); border:1px solid rgba(163,113,247,0.2)">
             {{ funcionario.nome_completo|slice:":1"|upper }}
         </div>
         <div>
-            <h1 class="text-2xl font-bold" style="color:#e6edf3">{{ funcionario.nome_completo }}</h1>
-            <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider inline-block mt-1"
-                  style="color:#a371f7; background:rgba(163,113,247,0.1)">
+            <h1 class="text-2xl font-bold" style="color:var(--text-primary)">{{ funcionario.nome_completo }}</h1>
+            <span class="text-[12px] font-semibold px-2.5 py-1 rounded-full inline-block mt-1"
+                  style="color:var(--purple); background:rgba(163,113,247,0.1)">
                 {{ funcionario.cargo }}
             </span>
         </div>
@@ -40,17 +40,17 @@
         <!-- Left: Info geral -->
         <div class="md:col-span-2 space-y-6">
             <div class="card overflow-hidden">
-                <div class="px-6 py-4" style="border-bottom:1px solid rgba(255,255,255,0.06)">
-                    <h2 class="font-semibold text-[10px] uppercase tracking-widest" style="color:#484f58">Informações Gerais</h2>
+                <div class="px-6 py-4" style="border-bottom:1px solid rgba(31,35,40,0.06)">
+                    <h2 class="font-medium text-[12px]" style="color:var(--text-dim)">Informações Gerais</h2>
                 </div>
                 <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                        <p class="text-[9px] font-bold uppercase tracking-widest mb-1" style="color:#484f58">CPF</p>
-                        <p class="text-sm font-bold" style="color:#c9d1d9">{{ funcionario.cpf }}</p>
+                        <p class="text-[11px] font-semibold mb-1" style="color:var(--text-dim)">CPF</p>
+                        <p class="text-sm font-bold" style="color:var(--text-secondary)">{{ funcionario.cpf }}</p>
                     </div>
                     <div>
-                        <p class="text-[9px] font-bold uppercase tracking-widest mb-1" style="color:#484f58">Gestor Responsável</p>
-                        <p class="text-sm font-bold" style="color:#c9d1d9">{{ funcionario.cadastrado_por.username|default:"N/A" }}</p>
+                        <p class="text-[11px] font-semibold mb-1" style="color:var(--text-dim)">Gestor Responsável</p>
+                        <p class="text-sm font-bold" style="color:var(--text-secondary)">{{ funcionario.cadastrado_por.username|default:"N/A" }}</p>
                     </div>
                 </div>
             </div>
@@ -59,22 +59,22 @@
         <!-- Right: Documentação -->
         <div class="space-y-6">
             <div class="card overflow-hidden">
-                <div class="px-6 py-4" style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06)">
-                    <h2 class="font-semibold text-[10px] uppercase tracking-widest" style="color:#484f58">Documentação</h2>
+                <div class="px-6 py-4" style="background:rgba(31,35,40,0.02); border-bottom:1px solid rgba(31,35,40,0.06)">
+                    <h2 class="font-medium text-[12px]" style="color:var(--text-dim)">Documentação</h2>
                 </div>
                 <div class="p-6 space-y-5">
                     <div>
-                        <p class="text-[9px] font-bold uppercase tracking-widest mb-1" style="color:#484f58">Número CNH</p>
-                        <p class="text-sm font-bold" style="color:#c9d1d9">{{ funcionario.numero_cnh }}</p>
+                        <p class="text-[11px] font-semibold mb-1" style="color:var(--text-dim)">Número CNH</p>
+                        <p class="text-sm font-bold" style="color:var(--text-secondary)">{{ funcionario.numero_cnh }}</p>
                     </div>
 
                     <div>
-                        <p class="text-[9px] font-bold uppercase tracking-widest mb-2" style="color:#484f58">Validade CNH</p>
+                        <p class="text-[11px] font-semibold mb-2" style="color:var(--text-dim)">Validade CNH</p>
                         {% now "Y-m-d" as current_date %}
                         {% if funcionario.validade_cnh|date:"Y-m-d" < current_date %}
-                            <span class="badge badge-danger" style="font-size:10px">Vencida em {{ funcionario.validade_cnh|date:"d/m/Y" }}</span>
+                            <span class="badge badge-danger" style="font-size:12px">Vencida em {{ funcionario.validade_cnh|date:"d/m/Y" }}</span>
                         {% else %}
-                            <span class="badge badge-success" style="font-size:10px">Válida até {{ funcionario.validade_cnh|date:"d/m/Y" }}</span>
+                            <span class="badge badge-success" style="font-size:12px">Válida até {{ funcionario.validade_cnh|date:"d/m/Y" }}</span>
                         {% endif %}
                     </div>
 
@@ -84,8 +84,8 @@
                         <i class="fas fa-file-pdf"></i> Visualizar CNH
                     </a>
                     {% else %}
-                    <div class="p-3 rounded-lg text-center text-[9px] font-bold"
-                         style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); color:#484f58">
+                    <div class="p-3 rounded-lg text-center text-[11px] font-bold"
+                         style="background:rgba(31,35,40,0.03); border:1px solid rgba(31,35,40,0.06); color:var(--text-dim)">
                         CNH não digitalizada
                     </div>
                     {% endif %}

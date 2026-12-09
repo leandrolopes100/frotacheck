@@ -9,10 +9,10 @@
         <div>
             <div class="flex items-center gap-2 mb-1">
                 <a href="{% url 'abastecimento_list' %}" class="text-xs font-medium transition-colors link-muted">Abastecimentos</a>
-                <i class="fas fa-chevron-right text-[9px]" style="color:#30363d"></i>
-                <span class="text-xs font-semibold" style="color:#3fb950">Novo</span>
+                <i class="fas fa-chevron-right text-[11px]" style="color:var(--border-strong)"></i>
+                <span class="text-xs font-semibold" style="color:var(--green)">Novo</span>
             </div>
-            <h1 class="text-2xl font-bold tracking-tight" style="color:#e6edf3">Registrar Abastecimento</h1>
+            <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary)">Registrar Abastecimento</h1>
         </div>
         <a href="{% url 'abastecimento_list' %}"
            class="w-9 h-9 flex items-center justify-center rounded-xl transition-colors icon-btn--back">
@@ -25,8 +25,8 @@
 
         {% if form.errors %}
         <div class="alert-item alert-danger">
-            <i class="fas fa-circle-exclamation flex-shrink-0" style="color:#f85149"></i>
-            <p class="text-sm font-bold" style="color:#f85149">
+            <i class="fas fa-circle-exclamation flex-shrink-0" style="color:var(--red)"></i>
+            <p class="text-sm font-bold" style="color:var(--red)">
                 Corrija os erros antes de continuar.
                 {% for field, errs in form.errors.items %}{{ field }}: {{ errs.0 }}. {% endfor %}
             </p>
@@ -34,48 +34,48 @@
         {% endif %}
 
         <div class="card overflow-hidden">
-            <div class="px-6 py-4 flex items-center gap-2" style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06)">
-                <i class="fas fa-gas-pump text-sm" style="color:#2dd4bf"></i>
-                <span class="text-xs font-bold uppercase tracking-widest" style="color:#484f58">Dados do Abastecimento</span>
+            <div class="px-6 py-4 flex items-center gap-2" style="background:rgba(31,35,40,0.02); border-bottom:1px solid rgba(31,35,40,0.06)">
+                <i class="fas fa-gas-pump text-sm" style="color:var(--teal)"></i>
+                <span class="text-sm font-semibold" style="color:var(--text-dim)">Dados do Abastecimento</span>
             </div>
             <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Veículo <span style="color:#f85149">*</span></label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Veículo <span style="color:var(--red)">*</span></label>
                     {{ form.veiculo }}
-                    {% if form.veiculo.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.veiculo.errors.0 }}</p>{% endif %}
+                    {% if form.veiculo.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.veiculo.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Motorista</label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Motorista</label>
                     {{ form.motorista }}
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Data / Hora <span style="color:#f85149">*</span></label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Data / Hora <span style="color:var(--red)">*</span></label>
                     {{ form.data }}
-                    {% if form.data.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.data.errors.0 }}</p>{% endif %}
+                    {% if form.data.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.data.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">KM no Momento <span style="color:#f85149">*</span></label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">KM no Momento <span style="color:var(--red)">*</span></label>
                     {{ form.km_atual }}
-                    {% if form.km_atual.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.km_atual.errors.0 }}</p>{% endif %}
+                    {% if form.km_atual.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.km_atual.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Litros Abastecidos <span style="color:#f85149">*</span></label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Litros Abastecidos <span style="color:var(--red)">*</span></label>
                     {{ form.litros }}
-                    {% if form.litros.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.litros.errors.0 }}</p>{% endif %}
+                    {% if form.litros.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.litros.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Valor Total R$ <span style="color:#f85149">*</span></label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Valor Total R$ <span style="color:var(--red)">*</span></label>
                     {{ form.valor_total }}
-                    {% if form.valor_total.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.valor_total.errors.0 }}</p>{% endif %}
+                    {% if form.valor_total.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.valor_total.errors.0 }}</p>{% endif %}
                 </div>
                 <div class="md:col-span-2">
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Tipo de Combustível <span style="color:#f85149">*</span></label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Tipo de Combustível <span style="color:var(--red)">*</span></label>
                     {{ form.tipo_combustivel }}
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn-primary w-full py-4 justify-center text-xs uppercase tracking-widest">
+        <button type="submit" class="btn-primary w-full py-4 justify-center text-sm">
             <i class="fas fa-check mr-2"></i>Registrar Abastecimento
         </button>
     </form>
@@ -84,17 +84,17 @@
 <style>
 input[type="text"], input[type="number"], input[type="datetime-local"], select {
     width: 100% !important;
-    background-color: #0d1117 !important;
-    border: 1px solid rgba(255,255,255,0.12) !important;
+    background-color: var(--bg-input) !important;
+    border: 1px solid var(--border-input) !important;
     border-radius: .75rem !important;
     padding: .625rem .875rem !important;
     font-size: .875rem !important;
-    font-weight: 500 !important;
-    color: #e6edf3 !important;
+    font-weight: 400 !important;
+    color: var(--text-primary) !important;
     outline: none !important;
 }
 input:focus, select:focus {
-    border-color: #3fb950 !important;
+    border-color: var(--green) !important;
     box-shadow: 0 0 0 3px rgba(63,185,80,0.12) !important;
 }
 </style>

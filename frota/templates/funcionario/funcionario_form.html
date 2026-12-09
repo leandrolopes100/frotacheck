@@ -11,11 +11,11 @@
         <div>
             <div class="flex items-center gap-2 mb-1">
                 <a href="{% url 'funcionario_list' %}" class="text-xs font-medium transition-colors link-muted">Colaboradores</a>
-                <i class="fas fa-chevron-right text-[9px]" style="color:#30363d"></i>
-                <span class="text-xs font-semibold" style="color:#3fb950">Novo</span>
+                <i class="fas fa-chevron-right text-[11px]" style="color:var(--border-strong)"></i>
+                <span class="text-xs font-semibold" style="color:var(--green)">Novo</span>
             </div>
-            <h1 class="text-2xl font-bold tracking-tight" style="color:#e6edf3">Novo Colaborador</h1>
-            <p class="text-sm mt-1" style="color:#8b949e">Gerencie os acessos e credenciais dos motoristas.</p>
+            <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary)">Novo Colaborador</h1>
+            <p class="text-sm mt-1" style="color:var(--text-muted)">Gerencie os acessos e credenciais dos motoristas.</p>
         </div>
         <a href="javascript:history.back()"
            class="w-9 h-9 flex items-center justify-center rounded-xl transition-colors icon-btn--back">
@@ -28,11 +28,11 @@
 
         {% if form.errors or form.non_field_errors %}
         <div class="alert-item alert-danger">
-            <i class="fas fa-circle-exclamation flex-shrink-0" style="color:#f85149"></i>
+            <i class="fas fa-circle-exclamation flex-shrink-0" style="color:var(--red)"></i>
             <div>
-                <p class="text-sm font-bold" style="color:#f85149">Corrija os erros abaixo antes de continuar.</p>
+                <p class="text-sm font-bold" style="color:var(--red)">Corrija os erros abaixo antes de continuar.</p>
                 {% for error in form.non_field_errors %}
-                <p class="text-xs mt-1" style="color:#8b949e">{{ error }}</p>
+                <p class="text-xs mt-1" style="color:var(--text-muted)">{{ error }}</p>
                 {% endfor %}
             </div>
         </div>
@@ -40,24 +40,24 @@
 
         <!-- Acesso ao sistema -->
         <div class="card overflow-hidden">
-            <div class="px-6 py-4 flex items-center gap-2" style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06)">
-                <i class="fas fa-key text-sm" style="color:#484f58"></i>
-                <span class="text-xs font-bold uppercase tracking-widest" style="color:#484f58">Informações de Acesso</span>
+            <div class="px-6 py-4 flex items-center gap-2" style="background:rgba(31,35,40,0.02); border-bottom:1px solid rgba(31,35,40,0.06)">
+                <i class="fas fa-key text-sm" style="color:var(--text-dim)"></i>
+                <span class="text-sm font-semibold" style="color:var(--text-dim)">Informações de Acesso</span>
             </div>
             <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Login <span style="color:#f85149">*</span></label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Login <span style="color:var(--red)">*</span></label>
                     <input type="text" name="username" value="{{ request.POST.username }}"
                            placeholder="Nome de usuário">
-                    {% if form.username.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.username.errors.0 }}</p>{% endif %}
+                    {% if form.username.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.username.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">E-mail</label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">E-mail</label>
                     <input type="email" name="email" value="{{ request.POST.email }}"
                            placeholder="email@exemplo.com">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Senha <span style="color:#f85149">*</span></label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Senha <span style="color:var(--red)">*</span></label>
                     <input type="password" name="password" placeholder="••••••••">
                 </div>
             </div>
@@ -65,51 +65,51 @@
 
         <!-- Dados do motorista -->
         <div class="card overflow-hidden">
-            <div class="px-6 py-4 flex items-center gap-2" style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06)">
-                <i class="fas fa-id-card text-sm" style="color:#484f58"></i>
-                <span class="text-xs font-bold uppercase tracking-widest" style="color:#484f58">Dados do Colaborador</span>
+            <div class="px-6 py-4 flex items-center gap-2" style="background:rgba(31,35,40,0.02); border-bottom:1px solid rgba(31,35,40,0.06)">
+                <i class="fas fa-id-card text-sm" style="color:var(--text-dim)"></i>
+                <span class="text-sm font-semibold" style="color:var(--text-dim)">Dados do Colaborador</span>
             </div>
             <div class="p-6 space-y-5">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Nome Completo <span style="color:#f85149">*</span></label>
+                        <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Nome Completo <span style="color:var(--red)">*</span></label>
                         {{ form.nome_completo }}
-                        {% if form.nome_completo.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.nome_completo.errors.0 }}</p>{% endif %}
+                        {% if form.nome_completo.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.nome_completo.errors.0 }}</p>{% endif %}
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">CPF <span style="color:#f85149">*</span></label>
+                        <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">CPF <span style="color:var(--red)">*</span></label>
                         {{ form.cpf }}
-                        {% if form.cpf.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.cpf.errors.0 }}</p>{% endif %}
+                        {% if form.cpf.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.cpf.errors.0 }}</p>{% endif %}
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-5" style="border-top:1px solid rgba(255,255,255,0.05)">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-5" style="border-top:1px solid rgba(31,35,40,0.05)">
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Nº CNH <span style="color:#f85149">*</span></label>
+                        <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Nº CNH <span style="color:var(--red)">*</span></label>
                         {{ form.numero_cnh }}
-                        {% if form.numero_cnh.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.numero_cnh.errors.0 }}</p>{% endif %}
+                        {% if form.numero_cnh.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.numero_cnh.errors.0 }}</p>{% endif %}
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Validade CNH <span style="color:#f85149">*</span></label>
+                        <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Validade CNH <span style="color:var(--red)">*</span></label>
                         {{ form.validade_cnh }}
-                        {% if form.validade_cnh.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.validade_cnh.errors.0 }}</p>{% endif %}
+                        {% if form.validade_cnh.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.validade_cnh.errors.0 }}</p>{% endif %}
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Cargo</label>
+                        <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Cargo</label>
                         {{ form.cargo }}
-                        {% if form.cargo.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.cargo.errors.0 }}</p>{% endif %}
+                        {% if form.cargo.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.cargo.errors.0 }}</p>{% endif %}
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">Upload de Habilitação (PDF/Imagem)</label>
+                    <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Upload de Habilitação (PDF/Imagem)</label>
                     {{ form.cnh_impressa }}
-                    {% if form.cnh_impressa.errors %}<p class="text-xs mt-1 font-bold" style="color:#f85149">{{ form.cnh_impressa.errors.0 }}</p>{% endif %}
+                    {% if form.cnh_impressa.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.cnh_impressa.errors.0 }}</p>{% endif %}
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn-primary w-full py-4 justify-center text-xs uppercase tracking-widest">
+        <button type="submit" class="btn-primary w-full py-4 justify-center text-sm">
             <i class="fas fa-check mr-2"></i>Registrar Colaborador
         </button>
     </form>
@@ -118,20 +118,20 @@
 <style>
 input[type="text"], input[type="email"], input[type="password"], input[type="date"], select {
     width: 100% !important;
-    background-color: #0d1117 !important;
-    border: 1px solid rgba(255,255,255,0.12) !important;
+    background-color: var(--bg-input) !important;
+    border: 1px solid var(--border-input) !important;
     border-radius: 0.75rem !important;
     padding: 0.625rem 0.875rem !important;
     font-size: 0.875rem !important;
-    font-weight: 500 !important;
-    color: #e6edf3 !important;
+    font-weight: 400 !important;
+    color: var(--text-primary) !important;
     outline: none !important;
     transition: all 0.15s !important;
 }
 input:focus, select:focus {
-    border-color: #3fb950 !important;
+    border-color: var(--green) !important;
     box-shadow: 0 0 0 3px rgba(63,185,80,0.12) !important;
 }
-input::placeholder { color: #484f58 !important; }
+input::placeholder { color: var(--text-dim) !important; }
 </style>
 {% endblock %}

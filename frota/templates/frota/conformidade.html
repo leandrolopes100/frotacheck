@@ -11,11 +11,11 @@
         <div>
             <div class="flex items-center gap-2 mb-1">
                 <a href="{% url 'checklist_list' %}" class="text-xs font-medium transition-colors link-muted">Início</a>
-                <i class="fas fa-chevron-right text-[9px]" style="color:#30363d"></i>
-                <span class="text-xs font-semibold" style="color:#3fb950">Conformidade</span>
+                <i class="fas fa-chevron-right text-[11px]" style="color:var(--border-strong)"></i>
+                <span class="text-xs font-semibold" style="color:var(--green)">Conformidade</span>
             </div>
-            <h1 class="text-2xl font-bold tracking-tight" style="color:#e6edf3">Conformidade da Frota</h1>
-            <p class="text-sm mt-0.5" style="color:#8b949e">Situação de inspeções do dia — {{ hoje|date:"d/m/Y" }}</p>
+            <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary)">Conformidade da Frota</h1>
+            <p class="text-sm mt-0.5" style="color:var(--text-muted)">Situação de inspeções do dia — {{ hoje|date:"d/m/Y" }}</p>
         </div>
         <a href="{% url 'checklist_add' %}" class="btn-primary text-xs flex-shrink-0">
             <i class="fas fa-plus text-xs"></i> Nova Inspeção
@@ -23,52 +23,45 @@
     </div>
 
     <!-- ── KPIs do dia ── -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
 
         <div class="kpi-card">
-            <div class="flex items-start justify-between mb-4">
-                <div class="kpi-icon" style="background:rgba(56,139,253,0.12); color:#388bfd">
-                    <i class="fas fa-truck"></i>
-                </div>
-                <span class="text-[10px] font-semibold uppercase tracking-wider" style="color:#484f58">Ativos</span>
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold" style="color:var(--text-muted)">Veículos ativos</span>
+                <i class="fas fa-truck" style="color:var(--blue)"></i>
             </div>
-            <p class="text-3xl font-bold tracking-tight" style="color:#e6edf3">{{ total_veiculos }}</p>
-            <p class="text-xs mt-1" style="color:#484f58">veículos na frota</p>
+            <p class="text-3xl font-bold tracking-tight mt-2" style="color:var(--text-primary)">{{ total_veiculos }}</p>
+            <p class="text-xs mt-1" style="color:var(--text-muted)">na frota</p>
         </div>
 
         <div class="kpi-card">
-            <div class="flex items-start justify-between mb-4">
-                <div class="kpi-icon" style="background:rgba(63,185,80,0.12); color:#3fb950">
-                    <i class="fas fa-clipboard-check"></i>
-                </div>
-                <span class="text-[10px] font-semibold uppercase tracking-wider" style="color:#484f58">Inspecionados</span>
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold" style="color:var(--text-muted)">Inspecionados</span>
+                <i class="fas fa-clipboard-check" style="color:var(--green)"></i>
             </div>
-            <p class="text-3xl font-bold tracking-tight" style="color:#3fb950">{{ inspecionados_hoje }}</p>
-            <p class="text-xs mt-1" style="color:#484f58">inspecionados hoje</p>
+            <p class="text-3xl font-bold tracking-tight mt-2" style="color:var(--green)">{{ inspecionados_hoje }}</p>
+            <p class="text-xs mt-1" style="color:var(--text-muted)">hoje</p>
         </div>
 
         <div class="kpi-card">
-            <div class="flex items-start justify-between mb-4">
-                <div class="kpi-icon" style="background:{% if pendentes_hoje > 0 %}rgba(248,81,73,0.12){% else %}rgba(63,185,80,0.12){% endif %}; color:{% if pendentes_hoje > 0 %}#f85149{% else %}#3fb950{% endif %}">
-                    <i class="fas fa-clock"></i>
-                </div>
-                <span class="text-[10px] font-semibold uppercase tracking-wider" style="color:#484f58">Pendentes</span>
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold" style="color:var(--text-muted)">Pendentes</span>
+                <i class="fas fa-clock" style="color:{% if pendentes_hoje > 0 %}var(--red){% else %}var(--green){% endif %}"></i>
             </div>
-            <p class="text-3xl font-bold tracking-tight" style="color:{% if pendentes_hoje > 0 %}#f85149{% else %}#3fb950{% endif %}">{{ pendentes_hoje }}</p>
-            <p class="text-xs mt-1" style="color:#484f58">sem inspeção hoje</p>
+            <p class="text-3xl font-bold tracking-tight mt-2" style="color:{% if pendentes_hoje > 0 %}var(--red){% else %}var(--green){% endif %}">{{ pendentes_hoje }}</p>
+            <p class="text-xs mt-1" style="color:var(--text-muted)">sem inspeção hoje</p>
         </div>
 
-        <div class="kpi-card" style="border-color:{% if conformidade_pct >= 80 %}rgba(63,185,80,0.3){% else %}rgba(210,153,34,0.3){% endif %}">
-            <div class="flex items-start justify-between mb-4">
-                <div class="kpi-icon" style="background:{% if conformidade_pct >= 80 %}rgba(63,185,80,0.12){% else %}rgba(210,153,34,0.12){% endif %}; color:{% if conformidade_pct >= 80 %}#3fb950{% else %}#d29922{% endif %}">
-                    <i class="fas fa-shield-halved"></i>
-                </div>
-                <span class="text-[10px] font-semibold uppercase tracking-wider" style="color:#484f58">Conformidade</span>
+        <div class="kpi-card">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold" style="color:var(--text-muted)">Conformidade</span>
+                <i class="fas fa-shield-halved" style="color:{% if conformidade_pct >= 80 %}var(--green){% elif conformidade_pct >= 50 %}var(--yellow){% else %}var(--red){% endif %}"></i>
             </div>
-            <p class="text-3xl font-bold tracking-tight" style="color:{% if conformidade_pct >= 80 %}#3fb950{% else %}#d29922{% endif %}">{{ conformidade_pct }}%</p>
-            <div class="mt-3 h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.06)">
-                <div class="h-full rounded-full" style="width:{{ conformidade_pct }}%; background:{% if conformidade_pct >= 80 %}#3fb950{% else %}#d29922{% endif %}"></div>
+            <p class="text-3xl font-bold tracking-tight mt-2" style="color:{% if conformidade_pct >= 80 %}var(--green){% elif conformidade_pct >= 50 %}var(--yellow){% else %}var(--red){% endif %}">{{ conformidade_pct }}%</p>
+            <div class="mt-2 h-1.5 rounded-full overflow-hidden" style="background:var(--border-soft)">
+                <div class="h-full rounded-full" style="width:{{ conformidade_pct|stringformat:'s' }}%; background:{% if conformidade_pct >= 80 %}var(--green){% elif conformidade_pct >= 50 %}var(--yellow){% else %}var(--red){% endif %}"></div>
             </div>
+            <p class="text-xs mt-1.5" style="color:var(--text-muted)">da frota inspecionada hoje</p>
         </div>
 
     </div>
@@ -79,57 +72,57 @@
         <div class="card p-4">
             <div class="flex items-start justify-between gap-3 mb-2">
                 <div class="min-w-0">
-                    <p class="text-sm font-bold truncate" style="color:#e6edf3">{{ s.veiculo.modelo }}</p>
-                    <p class="text-xs font-bold tracking-widest" style="color:#388bfd">{{ s.veiculo.placa }}</p>
+                    <p class="text-sm font-bold truncate" style="color:var(--text-primary)">{{ s.veiculo.modelo }}</p>
+                    <p class="text-xs font-bold tracking-widest" style="color:var(--blue)">{{ s.veiculo.placa }}</p>
                 </div>
                 {% if s.inspecionado_hoje %}
-                <span class="badge badge-success flex-shrink-0" style="font-size:10px"><i class="fas fa-check text-[9px]"></i> Hoje</span>
+                <span class="badge badge-success flex-shrink-0" style="font-size:12px"><i class="fas fa-check text-[11px]"></i> Inspecionado hoje</span>
                 {% else %}
-                <span class="badge badge-danger flex-shrink-0" style="font-size:10px"><i class="fas fa-times text-[9px]"></i> Hoje</span>
+                <span class="badge badge-danger flex-shrink-0" style="font-size:12px"><i class="fas fa-times text-[11px]"></i> Sem inspeção hoje</span>
                 {% endif %}
             </div>
 
             {% if s.ultima_inspecao %}
-            <p class="text-xs font-medium" style="color:#c9d1d9">{{ s.ultima_inspecao.data_realizada|date:"d/m/Y H:i" }}</p>
-            <p class="text-xs mb-3" style="color:#484f58">{{ s.ultima_inspecao.get_tipo_display }} · {{ s.ultima_inspecao.motorista.nome_completo|default:"—" }}</p>
+            <p class="text-xs font-medium" style="color:var(--text-secondary)">{{ s.ultima_inspecao.data_realizada|date:"d/m/Y H:i" }}</p>
+            <p class="text-xs mb-3" style="color:var(--text-dim)">{{ s.ultima_inspecao.get_tipo_display }} · {{ s.ultima_inspecao.motorista.nome_completo|default:"—" }}</p>
             {% else %}
-            <p class="text-xs italic mb-3" style="color:#484f58">Nenhuma inspeção registrada</p>
+            <p class="text-xs italic mb-3" style="color:var(--text-dim)">Nenhuma inspeção registrada</p>
             {% endif %}
 
             {% if s.ocorrencias_abertas > 0 or s.veiculo.bloqueado %}
             <div class="flex items-center flex-wrap gap-2 mb-3">
                 {% if s.ocorrencias_abertas > 0 %}
-                <a href="{% url 'ocorrencias_list' %}?veiculo={{ s.veiculo.placa }}" class="badge badge-warning" style="font-size:10px">
-                    <i class="fas fa-triangle-exclamation text-[9px]"></i> {{ s.ocorrencias_abertas }} ocorrência{{ s.ocorrencias_abertas|pluralize }}
+                <a href="{% url 'ocorrencias_list' %}?veiculo={{ s.veiculo.placa }}" class="badge badge-warning" style="font-size:12px">
+                    <i class="fas fa-triangle-exclamation text-[11px]"></i> {{ s.ocorrencias_abertas }} ocorrência{{ s.ocorrencias_abertas|pluralize }}
                 </a>
                 {% endif %}
                 {% if s.veiculo.bloqueado %}
-                <span class="badge badge-danger" style="font-size:10px"><i class="fas fa-lock text-[9px]"></i> Bloqueado</span>
+                <span class="badge badge-danger" style="font-size:12px"><i class="fas fa-lock text-[11px]"></i> Bloqueado</span>
                 {% endif %}
             </div>
             {% endif %}
 
-            <div class="flex items-center justify-end gap-1 pt-2" style="border-top:1px solid rgba(255,255,255,0.05)">
-                <a href="{% url 'veiculo_detail' s.veiculo.pk %}" class="p-2 rounded-lg transition-all" style="color:#484f58" title="Detalhes do veículo">
-                    <i class="fas fa-truck text-sm"></i>
+            <div class="flex items-center gap-2 pt-3" style="border-top:1px solid var(--border-soft)">
+                <a href="{% url 'veiculo_detail' s.veiculo.pk %}" class="btn-secondary text-xs flex-1 justify-center">
+                    <i class="fas fa-truck"></i> Veículo
                 </a>
                 {% if s.ultima_inspecao %}
-                <a href="{% url 'checklist_detail' s.ultima_inspecao.pk %}" class="p-2 rounded-lg transition-all" style="color:#484f58" title="Ver última inspeção">
-                    <i class="far fa-eye text-sm"></i>
+                <a href="{% url 'checklist_detail' s.ultima_inspecao.pk %}" class="btn-secondary text-xs flex-1 justify-center">
+                    <i class="far fa-eye"></i> Última
                 </a>
                 {% endif %}
-                <a href="{% url 'checklist_add' %}?veiculo_id={{ s.veiculo.pk }}" class="p-2 rounded-lg transition-all" style="color:#484f58" title="Nova inspeção">
-                    <i class="fas fa-plus text-sm"></i>
+                <a href="{% url 'checklist_add' %}?veiculo_id={{ s.veiculo.pk }}" class="btn-primary text-xs flex-1 justify-center">
+                    <i class="fas fa-plus"></i> Inspecionar
                 </a>
             </div>
         </div>
         {% empty %}
         <div class="card py-16 text-center">
             <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3"
-                 style="background:#1c2128; border:1px solid rgba(255,255,255,0.08)">
-                <i class="fas fa-truck text-2xl" style="color:#30363d"></i>
+                 style="background:var(--bg-elevated); border:1px solid rgba(31,35,40,0.08)">
+                <i class="fas fa-truck text-2xl" style="color:var(--border-strong)"></i>
             </div>
-            <p class="text-sm font-semibold" style="color:#8b949e">Nenhum veículo ativo cadastrado</p>
+            <p class="text-sm font-semibold" style="color:var(--text-muted)">Nenhum veículo ativo cadastrado</p>
         </div>
         {% endfor %}
     </div>
@@ -142,9 +135,9 @@
                     <tr>
                         <th>Veículo</th>
                         <th>Última Inspeção</th>
-                        <th class="text-center">Hoje</th>
-                        <th class="text-center">Ocorrências</th>
-                        <th class="text-center">Bloqueado</th>
+                        <th>Inspecionado hoje</th>
+                        <th>Ocorrências</th>
+                        <th>Bloqueado</th>
                         <th class="text-right">Ações</th>
                     </tr>
                 </thead>
@@ -153,53 +146,53 @@
                     <tr>
                         <td>
                             <div>
-                                <p class="text-sm font-bold" style="color:#e6edf3">{{ s.veiculo.modelo }}</p>
-                                <p class="text-xs font-bold tracking-widest" style="color:#388bfd">{{ s.veiculo.placa }}</p>
+                                <p class="text-sm font-bold" style="color:var(--text-primary)">{{ s.veiculo.modelo }}</p>
+                                <p class="text-xs font-bold tracking-widest" style="color:var(--blue)">{{ s.veiculo.placa }}</p>
                             </div>
                         </td>
                         <td>
                             {% if s.ultima_inspecao %}
                             <div>
-                                <p class="text-sm font-bold" style="color:#c9d1d9">{{ s.ultima_inspecao.data_realizada|date:"d/m/Y H:i" }}</p>
-                                <p class="text-xs" style="color:#484f58">{{ s.ultima_inspecao.get_tipo_display }} · {{ s.ultima_inspecao.motorista.nome_completo|default:"—" }}</p>
+                                <p class="text-sm font-bold" style="color:var(--text-secondary)">{{ s.ultima_inspecao.data_realizada|date:"d/m/Y H:i" }}</p>
+                                <p class="text-xs" style="color:var(--text-dim)">{{ s.ultima_inspecao.get_tipo_display }} · {{ s.ultima_inspecao.motorista.nome_completo|default:"—" }}</p>
                             </div>
                             {% else %}
-                            <span class="text-xs italic" style="color:#484f58">Nenhuma inspeção registrada</span>
+                            <span class="text-xs italic" style="color:var(--text-dim)">Nenhuma inspeção registrada</span>
                             {% endif %}
                         </td>
-                        <td class="text-center">
+                        <td>
                             {% if s.inspecionado_hoje %}
-                            <span class="badge badge-success" style="font-size:10px">
-                                <i class="fas fa-check text-[9px]"></i> Sim
+                            <span class="badge badge-success" style="font-size:12px">
+                                <i class="fas fa-check text-[11px]"></i> Sim
                             </span>
                             {% else %}
-                            <span class="badge badge-danger" style="font-size:10px">
-                                <i class="fas fa-times text-[9px]"></i> Não
+                            <span class="badge badge-danger" style="font-size:12px">
+                                <i class="fas fa-times text-[11px]"></i> Não
                             </span>
                             {% endif %}
                         </td>
-                        <td class="text-center">
+                        <td>
                             {% if s.ocorrencias_abertas > 0 %}
                             <a href="{% url 'ocorrencias_list' %}?veiculo={{ s.veiculo.placa }}"
                                class="badge badge-warning transition-colors opacity-hover"
-                               style="font-size:10px">
-                                <i class="fas fa-triangle-exclamation text-[9px]"></i> {{ s.ocorrencias_abertas }}
+                               style="font-size:12px">
+                                <i class="fas fa-triangle-exclamation text-[11px]"></i> {{ s.ocorrencias_abertas }}
                             </a>
                             {% else %}
-                            <span style="color:#30363d; font-weight:700; font-size:12px">—</span>
+                            <span style="color:var(--border-strong); font-weight:700; font-size:12px">—</span>
                             {% endif %}
                         </td>
-                        <td class="text-center">
+                        <td>
                             {% if s.veiculo.bloqueado %}
-                            <span class="badge badge-danger" style="font-size:10px">
-                                <i class="fas fa-lock text-[9px]"></i> Sim
+                            <span class="badge badge-danger" style="font-size:12px">
+                                <i class="fas fa-lock text-[11px]"></i> Sim
                             </span>
                             {% else %}
-                            <span style="color:#30363d; font-weight:700; font-size:12px">—</span>
+                            <span style="color:var(--border-strong); font-weight:700; font-size:12px">—</span>
                             {% endif %}
                         </td>
                         <td class="text-right">
-                            <div class="flex justify-end gap-1">
+                            <div class="flex justify-end items-center gap-1">
                                 <a href="{% url 'veiculo_detail' s.veiculo.pk %}"
                                    class="p-2 rounded-lg transition-all icon-btn icon-btn--blue"
                                    title="Detalhes do veículo">
@@ -213,9 +206,8 @@
                                 </a>
                                 {% endif %}
                                 <a href="{% url 'checklist_add' %}?veiculo_id={{ s.veiculo.pk }}"
-                                   class="p-2 rounded-lg transition-all icon-btn icon-btn--green"
-                                   title="Nova inspeção">
-                                    <i class="fas fa-plus text-sm"></i>
+                                   class="btn-secondary text-xs ml-1" title="Nova inspeção">
+                                    <i class="fas fa-plus"></i> Inspecionar
                                 </a>
                             </div>
                         </td>
@@ -224,10 +216,10 @@
                     <tr>
                         <td colspan="6" class="py-16 text-center">
                             <div class="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-3"
-                                 style="background:#1c2128; border:1px solid rgba(255,255,255,0.08)">
-                                <i class="fas fa-truck text-2xl" style="color:#30363d"></i>
+                                 style="background:var(--bg-elevated); border:1px solid rgba(31,35,40,0.08)">
+                                <i class="fas fa-truck text-2xl" style="color:var(--border-strong)"></i>
                             </div>
-                            <p class="text-sm font-semibold" style="color:#8b949e">Nenhum veículo ativo cadastrado</p>
+                            <p class="text-sm font-semibold" style="color:var(--text-muted)">Nenhum veículo ativo cadastrado</p>
                         </td>
                     </tr>
                     {% endfor %}

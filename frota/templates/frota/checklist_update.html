@@ -6,10 +6,10 @@
 {% block content %}
 <div class="max-w-4xl mx-auto pb-24">
 
-    <div class="mb-8 pb-6 flex justify-between items-end" style="border-bottom:1px solid rgba(255,255,255,0.07)">
+    <div class="mb-8 pb-6 flex justify-between items-end" style="border-bottom:1px solid rgba(31,35,40,0.07)">
         <div>
-            <h1 class="text-2xl font-bold tracking-tight" style="color:#e6edf3">Editar Checklist</h1>
-            <p class="text-sm mt-1" style="color:#8b949e">Atualize as informações e registros fotográficos do protocolo #{{ checklist.id }}.</p>
+            <h1 class="text-2xl font-bold tracking-tight" style="color:var(--text-primary)">Editar Checklist</h1>
+            <p class="text-sm mt-1" style="color:var(--text-muted)">Atualize as informações e registros fotográficos do protocolo #{{ checklist.id }}.</p>
         </div>
         <a href="javascript:history.back()"
            class="w-9 h-9 flex items-center justify-center rounded-xl transition-colors text-lg icon-btn--back">
@@ -19,8 +19,8 @@
 
     {% if form.errors or fotos.errors %}
     <div class="alert-item alert-danger mb-6">
-        <i class="fas fa-exclamation-circle flex-shrink-0" style="color:#f85149"></i>
-        <p class="text-sm font-bold" style="color:#f85149">Erro ao salvar. Verifique os campos e as fotos abaixo.</p>
+        <i class="fas fa-exclamation-circle flex-shrink-0" style="color:var(--red)"></i>
+        <p class="text-sm font-bold" style="color:var(--red)">Erro ao salvar. Verifique os campos e as fotos abaixo.</p>
     </div>
     {% endif %}
 
@@ -31,24 +31,24 @@
 
         <!-- Identificação -->
         <div class="card overflow-hidden">
-            <div class="px-6 py-4" style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06)">
-                <span class="text-[10px] font-bold uppercase tracking-widest" style="color:#484f58">Identificação do Protocolo</span>
+            <div class="px-6 py-4" style="background:rgba(31,35,40,0.02); border-bottom:1px solid rgba(31,35,40,0.06)">
+                <span class="text-base font-semibold" style="color:var(--text-primary)">Identificação do Protocolo</span>
             </div>
             <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-widest mb-1" style="color:#484f58">Nome do Checklist</label>
+                    <label class="block text-[12px] font-semibold mb-1" style="color:var(--text-dim)">Nome do Checklist</label>
                     {{ form.nome_checklist }}
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-widest mb-1" style="color:#484f58">Veículo</label>
+                    <label class="block text-[12px] font-semibold mb-1" style="color:var(--text-dim)">Veículo</label>
                     {{ form.veiculo }}
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-widest mb-1" style="color:#484f58">KM Atual</label>
+                    <label class="block text-[12px] font-semibold mb-1" style="color:var(--text-dim)">KM Atual</label>
                     {{ form.km_atual }}
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-widest mb-1" style="color:#484f58">Nível de Combustível</label>
+                    <label class="block text-[12px] font-semibold mb-1" style="color:var(--text-dim)">Nível de Combustível</label>
                     {{ form.nivel_combustivel }}
                 </div>
             </div>
@@ -56,15 +56,15 @@
 
         <!-- Itens de Segurança -->
         <div class="card overflow-hidden">
-            <div class="px-6 py-4" style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06)">
-                <span class="text-[10px] font-bold uppercase tracking-widest" style="color:#484f58">Itens de Segurança</span>
+            <div class="px-6 py-4" style="background:rgba(31,35,40,0.02); border-bottom:1px solid rgba(31,35,40,0.06)">
+                <span class="text-base font-semibold" style="color:var(--text-primary)">Itens de Segurança</span>
             </div>
-            <div style="border-color:rgba(255,255,255,0.05)">
+            <div style="border-color:rgba(31,35,40,0.05)">
                 {% for field in form %}
                     {% if field.field.widget.input_type == "checkbox" %}
                     <label class="px-6 py-4 flex items-center justify-between transition-colors cursor-pointer row-hover-fill"
-                           style="border-bottom:1px solid rgba(255,255,255,0.04)">
-                        <span class="text-sm font-medium" style="color:#c9d1d9">{{ field.label }}</span>
+                           style="border-bottom:1px solid rgba(31,35,40,0.04)">
+                        <span class="text-sm font-medium" style="color:var(--text-secondary)">{{ field.label }}</span>
                         <input type="checkbox" name="{{ field.name }}" id="{{ field.id_for_label }}"
                                class="w-5 h-5 rounded cursor-pointer accent-emerald-500"
                                {% if field.value %}checked{% endif %}>
@@ -76,8 +76,8 @@
 
         <!-- Fotos -->
         <div class="card overflow-hidden">
-            <div class="px-6 py-4 flex items-center justify-between" style="background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.06)">
-                <span class="text-[10px] font-bold uppercase tracking-widest" style="color:#484f58">Registro de Avarias</span>
+            <div class="px-6 py-4 flex items-center justify-between" style="background:rgba(31,35,40,0.02); border-bottom:1px solid rgba(31,35,40,0.06)">
+                <span class="text-base font-semibold" style="color:var(--text-primary)">Registro de Avarias</span>
                 <button type="button" id="add-foto" class="btn-primary text-xs">
                     <i class="fas fa-camera"></i> Adicionar Foto
                 </button>
@@ -86,7 +86,7 @@
             <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-5" id="fotos-container">
                 {% for foto_form in fotos %}
                 <div class="foto-item p-4 rounded-xl flex flex-col gap-4 relative"
-                     style="background:#1c2128; border:1px solid rgba(255,255,255,0.08)">
+                     style="background:var(--bg-elevated); border:1px solid rgba(31,35,40,0.08)">
                     {% for hidden in foto_form.hidden_fields %}{{ hidden }}{% endfor %}
 
                     <button type="button" onclick="marcarExclusao(this)"
@@ -99,21 +99,21 @@
                     <div class="flex flex-col sm:flex-row gap-4">
                         <div class="w-full sm:w-36 shrink-0">
                             <div class="preview-box w-full h-28 rounded-xl flex items-center justify-center overflow-hidden cursor-pointer transition-all dropzone-hover"
-                                 style="background:#161b22; border:2px dashed rgba(255,255,255,0.12)"
+                                 style="background:var(--bg-card); border:2px dashed rgba(31,35,40,0.12)"
                                  onclick="this.parentElement.querySelector('input[type=file]').click()">
                                 {% if foto_form.instance.imagem %}
                                     <img src="{{ foto_form.instance.imagem.url }}" class="w-full h-full object-cover">
                                 {% else %}
-                                    <i class="fas fa-camera text-2xl" style="color:#484f58"></i>
+                                    <i class="fas fa-camera text-2xl" style="color:var(--text-dim)"></i>
                                     <img src="" class="hidden w-full h-full object-cover">
                                 {% endif %}
                             </div>
                             <div class="hidden">{{ foto_form.imagem }}</div>
-                            <p class="text-[8px] font-bold uppercase text-center mt-2 tracking-widest" style="color:#484f58">Alterar Foto</p>
+                            <p class="text-[10px] font-semibold text-center mt-2" style="color:var(--text-dim)">Alterar Foto</p>
                         </div>
 
                         <div class="flex-1">
-                            <label class="text-[10px] font-bold uppercase tracking-widest mb-1 block" style="color:#484f58">Descrição</label>
+                            <label class="text-[12px] font-semibold mb-1 block" style="color:var(--text-dim)">Descrição</label>
                             {{ foto_form.descricao }}
                         </div>
                     </div>
@@ -124,18 +124,18 @@
 
         <!-- Observações -->
         <div class="card p-6">
-            <label class="text-[10px] font-bold uppercase tracking-widest mb-3 block" style="color:#484f58">Notas do Condutor</label>
+            <label class="text-[12px] font-semibold mb-3 block" style="color:var(--text-dim)">Notas do Condutor</label>
             {{ form.observacoes }}
         </div>
 
-        <button type="submit" class="btn-primary w-full py-4 justify-center text-xs uppercase tracking-widest">
+        <button type="submit" class="btn-primary w-full py-4 justify-center text-sm">
             <i class="fas fa-check mr-2"></i>Salvar Alterações no Protocolo
         </button>
     </form>
 </div>
 
 <template id="foto-template">
-    <div class="foto-item p-4 rounded-xl flex flex-col gap-4 relative" style="background:#1c2128; border:1px solid rgba(255,255,255,0.08)">
+    <div class="foto-item p-4 rounded-xl flex flex-col gap-4 relative" style="background:var(--bg-elevated); border:1px solid rgba(31,35,40,0.08)">
         <button type="button" onclick="this.closest('.foto-item').remove()"
                 class="absolute top-3 right-3 transition-colors z-10 text-hover-red">
             <i class="fas fa-trash-alt"></i>
@@ -143,18 +143,18 @@
         <div class="flex flex-col sm:flex-row gap-4">
             <div class="w-full sm:w-36 shrink-0">
                 <div class="preview-box w-full h-28 rounded-xl flex items-center justify-center overflow-hidden cursor-pointer transition-all"
-                     style="background:#161b22; border:2px dashed rgba(255,255,255,0.12)"
+                     style="background:var(--bg-card); border:2px dashed rgba(31,35,40,0.12)"
                      onclick="this.parentElement.querySelector('input[type=file]').click()">
-                    <i class="fas fa-camera text-2xl" style="color:#484f58"></i>
+                    <i class="fas fa-camera text-2xl" style="color:var(--text-dim)"></i>
                     <img src="" class="hidden w-full h-full object-cover">
                 </div>
                 <div class="hidden">
                     <input type="file" name="fotos-__prefix__-imagem" accept="image/*" capture="camera">
                 </div>
-                <p class="text-[8px] font-bold uppercase text-center mt-2 tracking-widest" style="color:#484f58">Nova Foto</p>
+                <p class="text-[10px] font-semibold text-center mt-2" style="color:var(--text-dim)">Nova Foto</p>
             </div>
             <div class="flex-1">
-                <label class="text-[10px] font-bold uppercase tracking-widest mb-1 block" style="color:#484f58">Descrição</label>
+                <label class="text-[12px] font-semibold mb-1 block" style="color:var(--text-dim)">Descrição</label>
                 <input type="text" name="fotos-__prefix__-descricao" placeholder="Descreva a avaria...">
             </div>
         </div>
@@ -164,20 +164,20 @@
 <style>
 input[type="text"], input[type="number"], select, textarea {
     width: 100% !important;
-    background-color: #0d1117 !important;
-    border: 1px solid rgba(255,255,255,0.12) !important;
+    background-color: var(--bg-input) !important;
+    border: 1px solid var(--border-input) !important;
     border-radius: 0.75rem !important;
     padding: 0.75rem !important;
     font-size: 0.875rem !important;
-    font-weight: 500 !important;
-    color: #e6edf3 !important;
+    font-weight: 400 !important;
+    color: var(--text-primary) !important;
     outline: none !important;
 }
 input:focus, select:focus, textarea:focus {
-    border-color: #3fb950 !important;
+    border-color: var(--green) !important;
     box-shadow: 0 0 0 3px rgba(63,185,80,0.12) !important;
 }
-input::placeholder, textarea::placeholder { color: #484f58 !important; }
+input::placeholder, textarea::placeholder { color: var(--text-dim) !important; }
 textarea { height: 100px !important; resize: vertical !important; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 </style>

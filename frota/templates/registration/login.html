@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Entrar | FrotaCheck</title>
     <meta name="description" content="FrotaCheck — sistema de gestão de frota com checklist veicular digital, verificação por GPS, evidências fotográficas e controle de conformidade em tempo real.">
-    <meta name="theme-color" content="#0d1117">
+    <meta name="theme-color" content="#f6f8fa">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
@@ -27,65 +27,94 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
-        body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; background: #0d1117; }
+        body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; background: #f6f8fa; }
 
         /* Mesmos tokens de campo de formulário usados no resto do app (base.html: .form-input) */
         .form-field {
             width: 100%;
             padding: 12px 14px 12px 40px;
-            background: #0d1117;
-            border: 1px solid rgba(255,255,255,0.12);
+            background: #f6f8fa;
+            border: 1px solid rgba(31,35,40,0.12);
             border-radius: 8px;
             font-size: 14px;
             font-family: inherit;
-            color: #e6edf3;
+            color: #1f2328;
             transition: border-color 0.15s, box-shadow 0.15s;
             outline: none;
         }
         .form-field:focus {
-            border-color: #3fb950;
+            border-color: #1a7f37;
             box-shadow: 0 0 0 3px rgba(63,185,80,0.10);
         }
-        .form-field::placeholder { color: #8b949e; }
+        .form-field::placeholder { color: #57606a; }
 
         /* Mesmo botão primário (fundo sólido, texto escuro) usado em todo o app */
         .login-submit-btn {
-            background: #3fb950;
-            color: #0d1117;
+            background: #1a7f37;
+            color:#fff;
             transition: background 0.15s;
         }
-        .login-submit-btn:hover { background: #238636; }
+        .login-submit-btn:hover { background: #116329; }
         .login-submit-btn:disabled { cursor: not-allowed; }
 
-        .toggle-pass-hover { color: #484f58; transition: color 0.12s; }
-        .toggle-pass-hover:hover { color: #c9d1d9; }
+        .toggle-pass-hover { color: #656d76; transition: color 0.12s; }
+        .toggle-pass-hover:hover { color: #31363d; }
 
         .footer-link { text-decoration: none; transition: color 0.12s; }
-        .footer-link:hover { color: #56d364; text-decoration: underline; }
+        .footer-link:hover { color: #1a7f37; text-decoration: underline; }
+        .logo-dev { transition: opacity 0.12s; }
+        .logo-dev:hover { opacity: 0.8; }
+
+        #abertura {
+            position: fixed; inset: 0; z-index: 100;
+            display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+            background: #ffffff; cursor: pointer;
+            transition: opacity 0.45s ease;
+        }
+        html.mostrar-abertura #abertura { display: flex; }
+        html.mostrar-abertura body { overflow: hidden; }
+        #abertura.saindo { opacity: 0; }
+        .abertura-logo { width: min(300px, 72vw); height: auto; opacity: 0; transform: translateY(8px); animation: aberturaEntra 0.6s ease-out 0.15s forwards; }
+        .abertura-credito { font-family: 'Inter', system-ui, sans-serif; font-size: 15px; color: #57606a; opacity: 0; animation: aberturaEntra 0.6s ease-out 0.5s forwards; }
+        .abertura-credito strong { color: #1f2328; font-weight: 600; }
+        @keyframes aberturaEntra { to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .abertura-logo, .abertura-credito { animation: none; opacity: 1; transform: none; }
+            #abertura { transition: none; }
+        }
     </style>
+    <script>
+        try {
+            if (!sessionStorage.getItem('frotacheck_abertura')) document.documentElement.classList.add('mostrar-abertura');
+        } catch (e) {}
+    </script>
 </head>
 <body class="h-full">
+    <div id="abertura" aria-hidden="true">
+        <img src="{% static 'frota/img/lopsystem.svg' %}" alt="" class="abertura-logo">
+        <p class="abertura-credito">Desenvolvido por <strong>Leandro Lopes</strong></p>
+    </div>
     <div class="min-h-screen flex flex-col lg:flex-row">
 
         <!-- ══════════════════════════
              PAINEL DE MARCA (telas grandes)
         ══════════════════════════ -->
         <aside class="hidden lg:flex lg:w-[38%] xl:w-[34%] flex-col p-12"
-               style="background:#161b22; border-right:1px solid rgba(255,255,255,0.06)">
+               style="background:#ffffff; border-right:1px solid rgba(31,35,40,0.06)">
 
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#3fb950">
-                    <i class="fas fa-truck-fast text-sm" style="color:#0d1117"></i>
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#1a7f37">
+                    <i class="fas fa-truck-fast text-sm" style="color:#fff"></i>
                 </div>
-                <span class="text-lg font-bold tracking-tight" style="color:#e6edf3">FROTA<span style="color:#3fb950; font-weight:500">CHECK</span></span>
+                <span class="text-lg font-bold tracking-tight" style="color:#1f2328">FROTA<span style="color:#1a7f37; font-weight:500">CHECK</span></span>
             </div>
 
             <div class="flex-1 flex flex-col justify-center gap-10">
                 <div>
-                    <h1 class="text-3xl font-bold leading-tight mb-3" style="color:#e6edf3">
+                    <h1 class="text-3xl font-bold leading-tight mb-3" style="color:#1f2328">
                         Gestão de frota,<br>sem complicação.
                     </h1>
-                    <p class="text-sm leading-relaxed" style="color:#8b949e; max-width:26rem">
+                    <p class="text-sm leading-relaxed" style="color:#57606a; max-width:26rem">
                         Checklists digitais com verificação por GPS, evidências fotográficas e controle
                         de conformidade da sua operação em um só lugar.
                     </p>
@@ -93,20 +122,20 @@
 
                 <ul class="space-y-3.5">
                     <li class="flex items-center gap-3">
-                        <i class="fas fa-location-dot text-sm w-4 text-center flex-shrink-0" style="color:#3fb950"></i>
-                        <span class="text-sm" style="color:#c9d1d9">Checklist veicular com verificação por GPS</span>
+                        <i class="fas fa-location-dot text-sm w-4 text-center flex-shrink-0" style="color:#1a7f37"></i>
+                        <span class="text-sm" style="color:#31363d">Checklist veicular com verificação por GPS</span>
                     </li>
                     <li class="flex items-center gap-3">
-                        <i class="fas fa-camera text-sm w-4 text-center flex-shrink-0" style="color:#3fb950"></i>
-                        <span class="text-sm" style="color:#c9d1d9">Evidências fotográficas de avarias</span>
+                        <i class="fas fa-camera text-sm w-4 text-center flex-shrink-0" style="color:#1a7f37"></i>
+                        <span class="text-sm" style="color:#31363d">Evidências fotográficas de avarias</span>
                     </li>
                     <li class="flex items-center gap-3">
-                        <i class="fas fa-chart-line text-sm w-4 text-center flex-shrink-0" style="color:#3fb950"></i>
-                        <span class="text-sm" style="color:#c9d1d9">Dashboard de conformidade em tempo real</span>
+                        <i class="fas fa-chart-line text-sm w-4 text-center flex-shrink-0" style="color:#1a7f37"></i>
+                        <span class="text-sm" style="color:#31363d">Dashboard de conformidade em tempo real</span>
                     </li>
                     <li class="flex items-center gap-3">
-                        <i class="fas fa-qrcode text-sm w-4 text-center flex-shrink-0" style="color:#3fb950"></i>
-                        <span class="text-sm" style="color:#c9d1d9">QR Code para inspeção rápida por veículo</span>
+                        <i class="fas fa-qrcode text-sm w-4 text-center flex-shrink-0" style="color:#1a7f37"></i>
+                        <span class="text-sm" style="color:#31363d">QR Code para inspeção rápida por veículo</span>
                     </li>
                 </ul>
             </div>
@@ -121,23 +150,23 @@
 
                     <!-- Logo (telas < lg; no desktop já aparece no painel esquerdo) -->
                     <div class="lg:hidden flex items-center gap-3 mb-10">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#3fb950">
-                            <i class="fas fa-truck-fast text-sm" style="color:#0d1117"></i>
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#1a7f37">
+                            <i class="fas fa-truck-fast text-sm" style="color:#fff"></i>
                         </div>
-                        <span class="text-lg font-bold tracking-tight" style="color:#e6edf3">FROTA<span style="color:#3fb950; font-weight:500">CHECK</span></span>
+                        <span class="text-lg font-bold tracking-tight" style="color:#1f2328">FROTA<span style="color:#1a7f37; font-weight:500">CHECK</span></span>
                     </div>
 
                     <div class="mb-8">
-                        <h2 class="text-xl font-bold mb-1.5" style="color:#e6edf3">Entrar na sua conta</h2>
-                        <p class="text-sm" style="color:#8b949e">Acesse o painel operacional da sua frota.</p>
+                        <h2 class="text-xl font-bold mb-1.5" style="color:#1f2328">Entrar na sua conta</h2>
+                        <p class="text-sm" style="color:#57606a">Acesse o painel operacional da sua frota.</p>
                     </div>
 
                     {% if form.errors %}
                     <div class="flex items-start gap-3 p-3.5 mb-6 rounded-lg border"
                          style="background:rgba(248,81,73,0.06); border-color:rgba(248,81,73,0.25)"
                          role="alert">
-                        <i class="fas fa-circle-exclamation text-sm mt-0.5 flex-shrink-0" style="color:#f85149"></i>
-                        <p class="text-sm font-medium" style="color:#f85149">Usuário ou senha incorretos. Tente novamente.</p>
+                        <i class="fas fa-circle-exclamation text-sm mt-0.5 flex-shrink-0" style="color:#cf222e"></i>
+                        <p class="text-sm font-medium" style="color:#cf222e">Usuário ou senha incorretos. Tente novamente.</p>
                     </div>
                     {% endif %}
 
@@ -145,11 +174,11 @@
                         {% csrf_token %}
 
                         <div>
-                            <label for="id_username" class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">
+                            <label for="id_username" class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#656d76">
                                 Usuário
                             </label>
                             <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" style="color:#484f58">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" style="color:#656d76">
                                     <i class="fas fa-user text-sm"></i>
                                 </span>
                                 <input id="id_username" name="username" type="text"
@@ -160,11 +189,11 @@
                         </div>
 
                         <div>
-                            <label for="id_password" class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#484f58">
+                            <label for="id_password" class="block text-xs font-bold uppercase tracking-widest mb-1.5" style="color:#656d76">
                                 Senha
                             </label>
                             <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" style="color:#484f58">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none" style="color:#656d76">
                                     <i class="fas fa-lock text-sm"></i>
                                 </span>
                                 <input id="id_password" name="password" type="password"
@@ -191,22 +220,28 @@
                  RODAPÉ — sempre visível (desktop, tablet e mobile)
             ══════════════════════════ -->
             <footer class="px-6 sm:px-10 py-5 flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between sm:text-left gap-3"
-                    style="border-top:1px solid rgba(255,255,255,0.06)">
+                    style="border-top:1px solid rgba(31,35,40,0.06)">
                 <div class="flex items-center gap-3">
                     <div class="rounded-md p-1 flex-shrink-0" style="background:#fff">
                         <img src="{% static 'frota/img/pellizzer.png' %}" alt="Pellizzer Transportes"
                              class="h-7 w-auto object-contain" style="max-width:110px">
                     </div>
                     <div class="flex flex-col items-start leading-tight">
-                        <span class="text-[10px] font-bold uppercase tracking-widest" style="color:#484f58">Parceiro Oficial</span>
-                        <span class="text-sm font-bold" style="color:#f0883e">PELLIZZER <span style="color:#f0883e; font-weight:500; opacity:0.85">Transportes</span></span>
+                        <span class="text-[12px] font-bold uppercase tracking-widest" style="color:#656d76">Parceiro Oficial</span>
+                        <span class="text-sm font-bold" style="color:#bc4c00">PELLIZZER <span style="color:#bc4c00; font-weight:500; opacity:0.85">Transportes</span></span>
                     </div>
                 </div>
-                <p class="text-xs" style="color:#484f58">
-                    &copy; FrotaCheck &nbsp;·&nbsp; Desenvolvido por
+                <div class="flex flex-col items-center sm:flex-row sm:items-center gap-2 sm:gap-4">
+                    <p class="text-xs" style="color:#656d76">
+                        &copy; FrotaCheck &nbsp;·&nbsp; Desenvolvido por
+                        <a href="https://www.lopsystem.com.br/" target="_blank" rel="noopener noreferrer"
+                           class="footer-link text-sm font-bold" style="color:#1a7f37">Leandro Lopes</a>
+                    </p>
                     <a href="https://www.lopsystem.com.br/" target="_blank" rel="noopener noreferrer"
-                       class="footer-link text-sm font-bold" style="color:#3fb950">Leandro Lopes</a>
-                </p>
+                       class="logo-dev" title="LopSystem — lopsystem.com.br">
+                        <img src="{% static 'frota/img/lopsystem.svg' %}" alt="LopSystem" class="h-6 w-auto">
+                    </a>
+                </div>
             </footer>
         </main>
     </div>
@@ -227,7 +262,28 @@
             });
         }
 
-        document.getElementById('id_username')?.focus();
+        (function () {
+            const abertura = document.getElementById('abertura');
+            const raiz = document.documentElement;
+            if (!raiz.classList.contains('mostrar-abertura')) {
+                document.getElementById('id_username')?.focus();
+                return;
+            }
+            try { sessionStorage.setItem('frotacheck_abertura', '1'); } catch (e) {}
+            let encerrada = false;
+            function encerrar() {
+                if (encerrada) return;
+                encerrada = true;
+                abertura.classList.add('saindo');
+                setTimeout(() => {
+                    raiz.classList.remove('mostrar-abertura');
+                    abertura.remove();
+                    document.getElementById('id_username')?.focus();
+                }, 450);
+            }
+            abertura.addEventListener('click', encerrar);
+            setTimeout(encerrar, 1900);
+        })();
 
         // ── Loading state ao entrar ──
         document.getElementById('login-form')?.addEventListener('submit', function () {
