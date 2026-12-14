@@ -1024,3 +1024,91 @@ class SenhaSimplesTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn('password', response.context['form'].errors)
         self.assertFalse(Usuario.objects.filter(username='pin.usuario').exists())
+
+
+class DesativarColaboradorTests(TestCase):
+
+    def setUp(self):
+        self.gestor = _criar_motorista('gestor1', is_patrao=True)
+        self.motorista = _criar_motorista('motorista1')
+        self.funcionario = self.motorista.perfil_funcionario
+        self.url = reverse('funcionario_alternar_status', args=[self.funcionario.pk])
+
+    def test_gestor_desativa_e_motorista_nao_entra_mais(self):
+        self.client.login(username='gestor1', password='senha-teste-123')
+        self.client.post(self.url)
+        self.motorista.refresh_from_db()
+        self.assertFalse(self.motorista.is_active)
+        self.client.logout()
+        self.assertFalse(self.client.login(username='motorista1', password='senha-teste-123'))
+
+    def test_sessao_aberta_cai_ao_desativar(self):
+        outro = self.client_class()
+        outro.login(username='motorista1', password='senha-teste-123')
+        Usuario.objects.filter(pk=self.motorista.pk).update(is_active=False)
+        response = outro.get(reverse('checklist_list'))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('login', response['Location'])
+
+    def test_reativar(self):
+        Usuario.objects.filter(pk=self.motorista.pk).update(is_active=False)
+        self.client.login(username='gestor1', password='senha-teste-123')
+        self.client.post(self.url)
+        self.motorista.refresh_from_db()
+        self.assertTrue(self.motorista.is_active)
+
+    def test_gestor_nao_desativa_a_si_mesmo(self):
+        self.client.login(username='gestor1', password='senha-teste-123')
+        self.client.post(reverse('funcionario_alternar_status', args=[self.gestor.perfil_funcionario.pk]))
+        self.gestor.refresh_from_db()
+        self.assertTrue(self.gestor.is_active)
+
+    def test_motorista_nao_pode_desativar(self):
+        outro = _criar_motorista('motorista2')
+        self.client.login(username='motorista2', password='senha-teste-123')
+        self.client.post(self.url)
+        self.motorista.refresh_from_db()
+        self.assertTrue(self.motorista.is_active)
+        self.assertTrue(outro.is_active)
+
+    def test_inativo_sai_do_abastecimento_e_dos_alertas_de_cnh(self):
+        from .forms import AbastecimentoForm
+        Funcionario.objects.filter(pk=self.funcionario.pk).update(validade_cnh=date(2020, 1, 1))
+        Usuario.objects.filter(pk=self.motorista.pk).update(is_active=False)
+        self.assertNotIn(self.funcionario, AbastecimentoForm().fields['motorista'].queryset)
+        self.client.login(username='gestor1', password='senha-teste-123')
+        response = self.client.get(reverse('checklist_list'))
+        self.assertEqual(response.context['cnh_expiradas'], 0)
+
+    def test_filtro_de_inativos_na_lista(self):
+        Usuario.objects.filter(pk=self.motorista.pk).update(is_active=False)
+        self.client.login(username='gestor1', password='senha-teste-123')
+        response = self.client.get(reverse('funcionario_list'), {'status': 'inativo'})
+        self.assertEqual(list(response.context['funcionarios']), [self.funcionario])
+
+
+class VeiculoInativoTests(TestCase):
+
+    def setUp(self):
+        self.ativo = Veiculo.objects.create(placa='ATV1A23', marca='Ford', modelo='Cargo', ano=2020, renavam='00000000019')
+        self.inativo = Veiculo.objects.create(placa='INA1A23', marca='Ford', modelo='Cargo', ano=2020, renavam='11122233344', ativo=False)
+
+    def test_inativo_fora_das_listas_de_escolha(self):
+        from .forms import AbastecimentoForm, OrdemManutencaoForm
+        for form in (ChecklistForm(), AbastecimentoForm(), OrdemManutencaoForm()):
+            qs = form.fields['veiculo'].queryset
+            self.assertIn(self.ativo, qs)
+            self.assertNotIn(self.inativo, qs)
+
+    def test_registro_antigo_de_veiculo_inativo_continua_editavel(self):
+        from .forms import AbastecimentoForm
+        abastecimento = Abastecimento(veiculo=self.inativo)
+        self.assertIn(self.inativo, AbastecimentoForm(instance=abastecimento).fields['veiculo'].queryset)
+
+    def test_qr_code_de_veiculo_inativo_nao_abre_inspecao(self):
+        _criar_motorista('motorista1')
+        self.client.login(username='motorista1', password='senha-teste-123')
+        response = self.client.get(reverse('checklist_add'), {'veiculo_id': self.inativo.pk})
+        self.assertRedirects(response, reverse('checklist_list'))
+        response = self.client.get(reverse('checklist_add'), {'veiculo_id': self.ativo.pk})
+        self.assertEqual(response.status_code, 200)

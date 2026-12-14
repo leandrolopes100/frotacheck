@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth.password_validation import validate_password
+from django.db.models import Q
 from django.forms import inlineformset_factory
 from .models import (
     Checklist, Usuario, Funcionario, FotoAvaria, Veiculo,
@@ -39,6 +40,18 @@ _SELECT = _INPUT
 _FILE = 'mt-1 block w-full text-sm text-slate-500 file:rounded-xl file:border-0 file:bg-slate-100 file:px-4 file:py-2 file:text-slate-800 file:font-semibold file:cursor-pointer'
 
 
+def _veiculos_ativos(form, campo='veiculo'):
+    atual = getattr(form.instance, f'{campo}_id', None)
+    form.fields[campo].queryset = Veiculo.objects.filter(Q(ativo=True) | Q(pk=atual)).order_by('placa')
+
+
+def _motoristas_ativos(form, campo='motorista'):
+    atual = getattr(form.instance, f'{campo}_id', None)
+    form.fields[campo].queryset = Funcionario.objects.filter(
+        Q(usuario__is_active=True) | Q(pk=atual)
+    ).order_by('nome_completo')
+
+
 # ── CHECKLIST ─────────────────────────────────────────────────────────────────
 
 class ChecklistForm(forms.ModelForm):
@@ -63,6 +76,7 @@ class ChecklistForm(forms.ModelForm):
         for name, field in self.fields.items():
             if not isinstance(field.widget, forms.CheckboxInput):
                 field.widget.attrs.update({'class': _INPUT})
+        _veiculos_ativos(self)
 
     def clean(self):
         cleaned_data = super().clean()
@@ -294,6 +308,7 @@ class OrdemManutencaoForm(forms.ModelForm):
         self.fields['ocorrencia'].required = False
         self.fields['ocorrencia'].empty_label = "— Nenhuma (opcional) —"
         self.fields['custo'].required = False
+        _veiculos_ativos(self)
 
 
 # ── ABASTECIMENTO ─────────────────────────────────────────────────────────────
@@ -316,6 +331,8 @@ class AbastecimentoForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields['motorista'].required = False
         self.fields['motorista'].empty_label = "— Selecionar motorista (opcional) —"
+        _veiculos_ativos(self)
+        _motoristas_ativos(self)
 
     def clean(self):
         cleaned_data = super().clean()

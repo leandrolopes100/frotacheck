@@ -120,6 +120,28 @@
             <i class="fas fa-check mr-2"></i>Registrar Edição
         </button>
     </form>
+
+    {% if form.instance.usuario_id != request.user.pk %}
+    <div class="card p-5 mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <p class="text-sm font-semibold" style="color:var(--text-primary)">
+                Acesso {% if form.instance.usuario.is_active %}ativo{% else %}desativado{% endif %}
+            </p>
+            <p class="text-xs mt-0.5" style="color:var(--text-muted)">
+                {% if form.instance.usuario.is_active %}Desativar bloqueia o login e tira o colaborador das listas. O histórico é mantido.{% else %}Este colaborador não consegue entrar no sistema.{% endif %}
+            </p>
+        </div>
+        <form method="post" action="{% url 'funcionario_alternar_status' form.instance.pk %}"
+              onsubmit="return confirm('{% if form.instance.usuario.is_active %}Desativar este colaborador? O acesso ao sistema será bloqueado.{% else %}Reativar este colaborador?{% endif %}')">
+            {% csrf_token %}
+            <input type="hidden" name="proximo" value="{{ request.get_full_path }}">
+            <button type="submit" class="btn-secondary text-xs"{% if form.instance.usuario.is_active %} style="color:var(--red)"{% endif %}>
+                <i class="fas fa-power-off"></i>
+                {% if form.instance.usuario.is_active %}Desativar colaborador{% else %}Ativar colaborador{% endif %}
+            </button>
+        </form>
+    </div>
+    {% endif %}
 </div>
 
 <style>

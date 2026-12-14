@@ -159,7 +159,8 @@
 
             <!-- Gerenciamento -->
             <div class="card p-4 space-y-2">
-                <form action="{% url 'alternar_status' veiculo.pk %}" method="POST">
+                <form action="{% url 'alternar_status' veiculo.pk %}" method="POST"
+                      onsubmit="return confirm('{% if veiculo.ativo %}Desativar o veículo {{ veiculo.placa }}? Ele deixa de aparecer em inspeções, abastecimentos e manutenções.{% else %}Reativar o veículo {{ veiculo.placa }}?{% endif %}')">
                     {% csrf_token %}
                     <button type="submit"
                             class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-semibold transition-all btn-neutral-outline"

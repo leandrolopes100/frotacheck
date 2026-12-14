@@ -37,6 +37,8 @@
             </div>
             <select name="status" class="form-input w-full sm:w-48 sm:flex-none text-sm cursor-pointer">
                 <option value="">Todos os Status</option>
+                <option value="ativo" {% if request.GET.status == 'ativo' %}selected{% endif %}>Ativos</option>
+                <option value="inativo" {% if request.GET.status == 'inativo' %}selected{% endif %}>Inativos</option>
                 <option value="valida" {% if request.GET.status == 'valida' %}selected{% endif %}>CNH válida</option>
                 <option value="vencendo" {% if request.GET.status == 'vencendo' %}selected{% endif %}>Vencendo em 30 dias</option>
                 <option value="vencida" {% if request.GET.status == 'vencida' %}selected{% endif %}>CNH vencida</option>
@@ -57,7 +59,7 @@
     <!-- ── Grid de colaboradores ── -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {% for f in funcionarios %}
-        <div class="card p-5 flex flex-col transition-all border-hover-white">
+        <div class="card p-5 flex flex-col transition-all border-hover-white"{% if not f.usuario.is_active %} style="opacity:.65"{% endif %}>
 
             <!-- Header do card -->
             <div class="flex items-start justify-between mb-4">
@@ -68,7 +70,10 @@
                     </div>
                     <div>
                         <h3 class="text-sm font-bold leading-tight" style="color:var(--text-primary)">{{ f.nome_completo }}</h3>
-                        <p class="text-[12px] font-medium mt-0.5" style="color:var(--text-dim)">{{ f.cargo }}</p>
+                        <p class="text-[12px] font-medium mt-0.5 flex items-center gap-1.5" style="color:var(--text-dim)">
+                            {{ f.cargo }}
+                            {% if not f.usuario.is_active %}<span class="badge badge-neutral">Inativo</span>{% endif %}
+                        </p>
                     </div>
                 </div>
                 <div class="flex items-center gap-1">
@@ -78,6 +83,18 @@
                            title="Editar">
                             <i class="fas fa-pen text-xs"></i>
                         </a>
+                        {% if f.usuario_id != request.user.pk %}
+                        <form method="post" action="{% url 'funcionario_alternar_status' f.pk %}"
+                              onsubmit="return confirm('{% if f.usuario.is_active %}Desativar {{ f.nome_completo|escapejs }}? O acesso ao sistema será bloqueado.{% else %}Reativar {{ f.nome_completo|escapejs }}?{% endif %}')">
+                            {% csrf_token %}
+                            <input type="hidden" name="proximo" value="{{ request.get_full_path }}">
+                            <button type="submit"
+                                    class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors icon-btn{% if f.usuario.is_active %} icon-btn--red{% endif %}"
+                                    title="{% if f.usuario.is_active %}Desativar{% else %}Ativar{% endif %}">
+                                <i class="fas fa-power-off text-xs"></i>
+                            </button>
+                        </form>
+                        {% endif %}
                         <a href="{% url 'funcionario_delete' f.pk %}"
                            class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors icon-btn icon-btn--red"
                            title="Excluir">

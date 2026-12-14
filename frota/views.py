@@ -17,6 +17,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.template.loader import render_to_string
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView, View
 
 from .exportar import planilha_checklists
@@ -241,8 +242,9 @@ class ChecklistListView(LoginRequiredMixin, CheckListBaseView, ListView):
         # Alertas de CNH (gestores)
         if self.request.user.is_patrao or self.request.user.is_superuser:
             limite = hoje + timedelta(days=30)
-            context['cnh_expiradas'] = Funcionario.objects.filter(validade_cnh__lt=hoje).count()
-            context['cnh_vencendo'] = Funcionario.objects.filter(
+            funcionarios_ativos = Funcionario.objects.filter(usuario__is_active=True)
+            context['cnh_expiradas'] = funcionarios_ativos.filter(validade_cnh__lt=hoje).count()
+            context['cnh_vencendo'] = funcionarios_ativos.filter(
                 validade_cnh__gte=hoje, validade_cnh__lte=limite,
             ).count()
 
@@ -313,6 +315,13 @@ class ChecklistListView(LoginRequiredMixin, CheckListBaseView, ListView):
 class ChecklistCreateView(LoginRequiredMixin, QrCodeMixin, CheckListBaseView, CreateView):
     template_name = 'frota/checklist_form.html'
     form_class = ChecklistCreateForm
+
+    def get(self, request, *args, **kwargs):
+        veiculo_id = request.GET.get('veiculo_id')
+        if veiculo_id and Veiculo.objects.filter(pk=veiculo_id, ativo=False).exists():
+            messages.error(request, "Veículo desativado — fale com o gestor.")
+            return redirect('checklist_list')
+        return super().get(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -845,7 +854,7 @@ class FuncionarioListView(LoginRequiredMixin, GestorRequiredMixin, FuncionarioBa
     paginate_by = 9
 
     def get_queryset(self):
-        queryset = super().get_queryset()
+        queryset = super().get_queryset().select_related('usuario', 'cadastrado_por')
         busca = self.request.GET.get('busca')
         if busca:
             queryset = queryset.filter(Q(nome_completo__icontains=busca) | Q(cpf__icontains=busca))
@@ -854,14 +863,18 @@ class FuncionarioListView(LoginRequiredMixin, GestorRequiredMixin, FuncionarioBa
         if status:
             hoje = timezone.now().date()
             limite = hoje + timedelta(days=30)
-            if status == 'vencida':
+            if status == 'ativo':
+                queryset = queryset.filter(usuario__is_active=True)
+            elif status == 'inativo':
+                queryset = queryset.filter(usuario__is_active=False)
+            elif status == 'vencida':
                 queryset = queryset.filter(validade_cnh__lt=hoje)
             elif status == 'vencendo':
                 queryset = queryset.filter(validade_cnh__gte=hoje, validade_cnh__lte=limite)
             elif status == 'valida':
                 queryset = queryset.filter(validade_cnh__gt=limite)
 
-        return queryset
+        return queryset.order_by('-usuario__is_active', 'nome_completo')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -912,6 +925,23 @@ class FuncionarioUpdateView(LoginRequiredMixin, GestorRequiredMixin, Funcionario
             response = super().form_valid(form)
         messages.success(self.request, "Colaborador atualizado com sucesso.")
         return response
+
+
+class FuncionarioAlternarStatusView(LoginRequiredMixin, GestorRequiredMixin, View):
+    def post(self, request, pk):
+        funcionario = get_object_or_404(Funcionario.objects.select_related('usuario'), pk=pk)
+        usuario = funcionario.usuario
+        if usuario.pk == request.user.pk:
+            messages.error(request, "Você não pode desativar o seu próprio acesso.")
+        else:
+            usuario.is_active = not usuario.is_active
+            usuario.save(update_fields=['is_active'])
+            situacao = "ativado" if usuario.is_active else "desativado"
+            messages.success(request, f"Colaborador {funcionario.nome_completo} {situacao}.")
+        destino = request.POST.get('proximo')
+        if destino and url_has_allowed_host_and_scheme(destino, allowed_hosts={request.get_host()}):
+            return redirect(destino)
+        return redirect('funcionario_list')
 
 
 class FuncionarioDeleteView(LoginRequiredMixin, GestorRequiredMixin, FuncionarioBaseView, DeleteView):

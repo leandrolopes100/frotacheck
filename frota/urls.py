@@ -17,7 +17,7 @@ from .views import (
     AbastecimentoListView, AbastecimentoCreateView,
     # Funcionário
     FuncionarioListView, FuncionarioCreateView, FuncionarioUpdateView,
-    FuncionarioDeleteView, FuncionarioCnhDownloadView,
+    FuncionarioAlternarStatusView, FuncionarioDeleteView, FuncionarioCnhDownloadView,
 )
 
 urlpatterns = [
@@ -60,5 +60,6 @@ urlpatterns = [
     path('funcionarios/', FuncionarioListView.as_view(), name='funcionario_list'),
     path('funcionarios/editar/<int:pk>/', FuncionarioUpdateView.as_view(), name='funcionario_update'),
     path('funcionarios/delete/<int:pk>/', FuncionarioDeleteView.as_view(), name='funcionario_delete'),
+    path('funcionarios/<int:pk>/status/', FuncionarioAlternarStatusView.as_view(), name='funcionario_alternar_status'),
     path('funcionarios/<int:pk>/cnh/', FuncionarioCnhDownloadView.as_view(), name='funcionario_cnh_download'),
 ]
