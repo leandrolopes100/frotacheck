@@ -50,7 +50,7 @@
                     {% if form.email.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.email.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
-                    <label class="block text-[12px] font-semibold mb-1" style="color:var(--text-dim)">Senha</label>
+                    <label class="block text-[12px] font-semibold mb-1" style="color:var(--text-dim)">Nova senha <span class="font-normal">(opcional)</span></label>
                     {{ form.password }}
                     {% if form.password.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.password.errors.0 }}</p>{% endif %}
                 </div>
@@ -104,6 +104,13 @@
                             <span class="text-[12px] font-semibold">Selecionar Arquivo</span>
                         </div>
                     </div>
+                    {% if form.instance.cnh_impressa %}
+                    <p class="text-xs mt-2" style="color:var(--text-muted)">
+                        <i class="fas fa-paperclip mr-1"></i>Arquivo atual:
+                        <a href="{% url 'funcionario_cnh_download' form.instance.pk %}" target="_blank" class="font-semibold underline" style="color:var(--blue)">ver CNH salva</a>
+                        — escolha outro arquivo só se quiser substituir.
+                    </p>
+                    {% endif %}
                     {% if form.cnh_impressa.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.cnh_impressa.errors.0 }}</p>{% endif %}
                 </div>
             </div>

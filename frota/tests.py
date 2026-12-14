@@ -302,31 +302,46 @@ class LoginBruteForceProtectionTests(TestCase):
         self.assertNotIn('_auth_user_id', self.client.session)
 
 
-class ChecklistExportCSVStreamingTests(TestCase):
-    """Regressão: a exportação de CSV carregava a queryset inteira em
-    memória via HttpResponse. Agora usa StreamingHttpResponse, gerando
-    linha por linha."""
+class ChecklistExportExcelTests(TestCase):
 
     def setUp(self):
         self.veiculo = Veiculo.objects.create(
-            placa='CSV1A23', marca='Ford', modelo='Cargo',
+            placa='XLS1A23', marca='Ford', modelo='Cargo',
             ano=2021, renavam='11122233344',
         )
         self.gestor = _criar_motorista('gestor4', is_patrao=True)
+        self.motorista = _criar_motorista('motorista4')
         Checklist.objects.create(
             veiculo=self.veiculo, km_atual=1000,
             latitude=-23.55, longitude=-46.63,
         )
+        Checklist.objects.create(
+            veiculo=self.veiculo, km_atual=2000, motorista=self.motorista.perfil_funcionario,
+            latitude=-23.55, longitude=-46.63,
+        )
 
-    def test_export_e_streaming_e_contem_cabecalho_e_linha(self):
-        from django.http import StreamingHttpResponse
+    def _abrir(self, username):
+        from io import BytesIO
+        from openpyxl import load_workbook
 
-        self.client.login(username='gestor4', password='senha-teste-123')
-        response = self.client.get(reverse('checklist_export_csv'))
-        self.assertIsInstance(response, StreamingHttpResponse)
-        conteudo = b''.join(response.streaming_content).decode('utf-8-sig')
-        self.assertIn('Data,Tipo,Motorista,Veículo,Placa,KM', conteudo)
-        self.assertIn('CSV1A23', conteudo)
+        self.client.login(username=username, password='senha-teste-123')
+        response = self.client.get(reverse('checklist_export_excel'))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('.xlsx', response['Content-Disposition'])
+        return load_workbook(BytesIO(response.content)).active
+
+    def test_planilha_tem_logo_cabecalho_e_linhas(self):
+        aba = self._abrir('gestor4')
+        self.assertEqual(len(aba._images), 1)
+        self.assertEqual(aba['A6'].value, 'Data')
+        self.assertEqual(aba['E7'].value, 'XLS1A23')
+        self.assertEqual(aba.max_row, 10)
+        self.assertIn('lopsystem.com.br', aba.cell(row=10, column=1).value)
+
+    def test_motorista_so_exporta_as_proprias_inspecoes(self):
+        aba = self._abrir('motorista4')
+        self.assertEqual(aba['F7'].value, 2000)
+        self.assertIsNone(aba['F8'].value)
 
 
 @override_settings(EMAIL_HOST_USER='remetente@exemplo.com')
@@ -917,3 +932,72 @@ class SessionConfigTests(TestCase):
         self.assertEqual(settings.SESSION_COOKIE_AGE, 28800)
         self.assertFalse(settings.SESSION_EXPIRE_AT_BROWSER_CLOSE)
         self.assertTrue(settings.SESSION_SAVE_EVERY_REQUEST)
+
+
+class FuncionarioUpdateViewTests(TestCase):
+
+    def setUp(self):
+        self.gestor = _criar_motorista('gestor1', is_patrao=True)
+        self.motorista = _criar_motorista('motorista1')
+        self.motorista.email = 'motorista@exemplo.com'
+        self.motorista.save()
+        self.funcionario = self.motorista.perfil_funcionario
+        self.url = reverse('funcionario_update', args=[self.funcionario.pk])
+        self.client.login(username='gestor1', password='senha-teste-123')
+
+    def _dados(self, **extra):
+        dados = {
+            'username': 'motorista1', 'email': 'motorista@exemplo.com', 'password': '',
+            'nome_completo': self.funcionario.nome_completo, 'cpf': self.funcionario.cpf,
+            'numero_cnh': self.funcionario.numero_cnh, 'validade_cnh': '2030-01-01',
+            'cargo': 'Motorista',
+        }
+        dados.update(extra)
+        return dados
+
+    def test_formulario_vem_preenchido(self):
+        html = self.client.get(self.url).content.decode()
+        self.assertIn('value="motorista1"', html)
+        self.assertIn('value="motorista@exemplo.com"', html)
+        self.assertIn('value="2030-01-01"', html)
+
+    def test_salvar_sem_senha_mantem_senha_atual(self):
+        response = self.client.post(self.url, self._dados(nome_completo='Nome Alterado'))
+        self.assertRedirects(response, reverse('funcionario_list'))
+        self.funcionario.refresh_from_db()
+        self.assertEqual(self.funcionario.nome_completo, 'Nome Alterado')
+        self.motorista.refresh_from_db()
+        self.assertTrue(self.motorista.check_password('senha-teste-123'))
+
+    def test_altera_login_email_senha_e_cargo(self):
+        self.client.post(self.url, self._dados(
+            username='novo.login', email='novo@exemplo.com', password='nova-senha-456', cargo='Gestor',
+        ))
+        self.motorista.refresh_from_db()
+        self.assertEqual(self.motorista.username, 'novo.login')
+        self.assertEqual(self.motorista.email, 'novo@exemplo.com')
+        self.assertTrue(self.motorista.check_password('nova-senha-456'))
+        self.assertTrue(self.motorista.is_patrao)
+        self.assertFalse(self.motorista.is_motorista)
+
+    def test_login_de_outro_usuario_e_recusado(self):
+        response = self.client.post(self.url, self._dados(username='gestor1'))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('username', response.context['form'].errors)
+
+
+class VeiculoUpdateViewTests(TestCase):
+
+    def setUp(self):
+        _criar_motorista('gestor1', is_patrao=True)
+        self.client.login(username='gestor1', password='senha-teste-123')
+        self.veiculo = Veiculo.objects.create(
+            placa='ABC1D23', marca='Ford', modelo='Cargo', ano=2020, renavam='00000000019',
+            vencimento_crlv=date(2027, 3, 10), vencimento_seguro=date(2027, 5, 20),
+        )
+        self.url = reverse('veiculo_update', args=[self.veiculo.pk])
+
+    def test_datas_vem_preenchidas(self):
+        html = self.client.get(self.url).content.decode()
+        self.assertIn('value="2027-03-10"', html)
+        self.assertIn('value="2027-05-20"', html)

@@ -2,7 +2,7 @@ from django.urls import path
 from .views import (
     # Checklist
     ChecklistListView, ChecklistCreateView, CheckListDetailView,
-    CheckListDeleteView, CheckListUpdateView, ChecklistExportCSVView,
+    CheckListDeleteView, CheckListUpdateView, ChecklistExportExcelView,
     ConformidadeFrotaView,
     # Ocorrências
     OcorrenciaListView, OcorrenciaUpdateView,
@@ -27,7 +27,7 @@ urlpatterns = [
     path('detalhe/<int:pk>/', CheckListDetailView.as_view(), name='checklist_detail'),
     path('excluir/<int:pk>/', CheckListDeleteView.as_view(), name='checklist_delete'),
     path('editar/<int:pk>/', CheckListUpdateView.as_view(), name='checklist_update'),
-    path('exportar/csv/', ChecklistExportCSVView.as_view(), name='checklist_export_csv'),
+    path('exportar/excel/', ChecklistExportExcelView.as_view(), name='checklist_export_excel'),
     path('conformidade/', ConformidadeFrotaView.as_view(), name='conformidade_frota'),
 
     # ── Ocorrências de Avaria ──────────────────────────────────────────────────

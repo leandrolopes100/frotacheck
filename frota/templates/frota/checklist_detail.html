@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load humanize %}
+{% load humanize static %}
 
 {% block title %}Inspeção #{{ checklist.id }} | {{ checklist.veiculo.placa }}{% endblock %}
 {% block header_title %}Inspeção — {{ checklist.veiculo.placa }}{% endblock %}
@@ -7,8 +7,17 @@
 {% block content %}
 <div class="max-w-5xl mx-auto">
 
+    <div class="impressao-cabecalho">
+        <img src="{% static 'frota/img/pellizzer.png' %}" alt="Pellizzer Transportes">
+        <img src="{% static 'frota/img/lopsystem-rodape.png' %}" alt="" hidden>
+        <div class="text-right">
+            <p class="impressao-titulo">Inspeção #{{ checklist.id }} — {{ checklist.veiculo.placa }}</p>
+            <p class="impressao-subtitulo">Emitido em {% now "d/m/Y \à\s H:i" %} por {{ user.get_full_name|default:user.username }}</p>
+        </div>
+    </div>
+
     <!-- ── Nav ── -->
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center justify-between mb-6 print:hidden">
         <a href="{% url 'checklist_list' %}"
            class="flex items-center gap-2 text-xs font-semibold transition-colors group link-muted">
             <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform"></i>
@@ -294,10 +303,29 @@
 </script>
 
 <style>
+.impressao-cabecalho { display: none; }
 @media print {
+    @page {
+        size: A4; margin: 12mm 10mm 16mm;
+        @bottom-center {
+            content: image-set(url("{% static 'frota/img/lopsystem-rodape.png' %}") 2x) "   FrotaCheck - Sistema de Gestão de Frota · lopsystem.com.br";
+            font-family: Inter, Arial, sans-serif; font-size: 8pt; color: #6c757d;
+        }
+    }
     body { background: white !important; }
+    #sidebar, .app-header, #toast-container { display: none !important; }
+    #main-container > div { padding-left: 0 !important; }
+    .main-area { padding: 0 !important; animation: none !important; transform: none !important; }
     .print\:hidden { display: none !important; }
     .print\:shadow-none { box-shadow: none !important; }
+    .card { break-inside: avoid; box-shadow: none !important; }
+    .impressao-cabecalho {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid #d0d7de;
+    }
+    .impressao-cabecalho img { height: 40px; width: auto; }
+    .impressao-titulo { font-size: 14px; font-weight: 700; color: #1f2328; }
+    .impressao-subtitulo { font-size: 10px; color: #6c757d; }
 }
 </style>
 {% endblock %}

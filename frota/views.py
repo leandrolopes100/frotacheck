@@ -1,4 +1,3 @@
-import csv
 import logging
 import os
 from datetime import timedelta
@@ -13,16 +12,17 @@ from django.core.mail import EmailMultiAlternatives
 from django.db import IntegrityError, transaction
 from django.core.cache import cache
 from django.db.models import Count, OuterRef, Q, Subquery, Sum
-from django.http import FileResponse, Http404, HttpResponse, StreamingHttpResponse
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.template.loader import render_to_string
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView, View
 
+from .exportar import planilha_checklists
 from .forms import (
     AbastecimentoForm, ChecklistCreateForm, ChecklistForm, FotoAvariaFormSet,
-    NovoFuncionarioForm, OcorrenciaUpdateForm, OrdemManutencaoForm, VeiculoForm,
+    NovoFuncionarioForm, EditarFuncionarioForm, OcorrenciaUpdateForm, OrdemManutencaoForm, VeiculoForm,
 )
 from .models import (
     Abastecimento, Checklist, Funcionario,
@@ -402,41 +402,19 @@ class CheckListDeleteView(LoginRequiredMixin, GestorRequiredMixin, DeleteView):
     success_url = reverse_lazy('checklist_list')
 
 
-class _EchoBuffer:
-    """Pseudo-arquivo: csv.writer espera um objeto com .write(), mas aqui
-    só repassamos a linha já formatada para o gerador do StreamingHttpResponse
-    — nada é acumulado em memória."""
-
-    def write(self, value):
-        return value
-
-
-class ChecklistExportCSVView(LoginRequiredMixin, View):
+class ChecklistExportExcelView(LoginRequiredMixin, View):
     def get(self, request):
         user = request.user
         queryset = Checklist.objects.select_related('veiculo', 'motorista').order_by('-data_realizada')
         if not (user.is_superuser or user.is_patrao):
             queryset = queryset.filter(motorista__usuario=user)
 
-        writer = csv.writer(_EchoBuffer())
-
-        def linhas_csv():
-            yield writer.writerow(
-                ['Data', 'Tipo', 'Motorista', 'Veículo', 'Placa', 'KM', 'Combustível', 'Status', 'Observações']
-            )
-            for c in queryset.iterator():
-                yield writer.writerow([
-                    c.data_realizada.strftime('%d/%m/%Y %H:%M'),
-                    c.get_tipo_display(),
-                    c.motorista.nome_completo if c.motorista else '-',
-                    c.veiculo.modelo, c.veiculo.placa, c.km_atual,
-                    c.nivel_combustivel,
-                    'Avaria' if c.tem_avaria else 'Conforme',
-                    c.observacoes or '',
-                ])
-
-        nome = f"checklists_{timezone.now().strftime('%Y%m%d_%H%M')}.csv"
-        response = StreamingHttpResponse(linhas_csv(), content_type='text/csv; charset=utf-8-sig')
+        conteudo = planilha_checklists(queryset, user.get_full_name() or user.username)
+        nome = f"inspecoes_{timezone.localtime():%Y%m%d_%H%M}.xlsx"
+        response = HttpResponse(
+            conteudo,
+            content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        )
         response['Content-Disposition'] = f'attachment; filename="{nome}"'
         return response
 
@@ -923,7 +901,17 @@ class FuncionarioCreateView(LoginRequiredMixin, GestorRequiredMixin, CreateView)
 
 
 class FuncionarioUpdateView(LoginRequiredMixin, GestorRequiredMixin, FuncionarioBaseView, UpdateView):
+    form_class = EditarFuncionarioForm
     template_name = 'funcionario/funcionario_update.html'
+
+    def get_queryset(self):
+        return super().get_queryset().select_related('usuario')
+
+    def form_valid(self, form):
+        with transaction.atomic():
+            response = super().form_valid(form)
+        messages.success(self.request, "Colaborador atualizado com sucesso.")
+        return response
 
 
 class FuncionarioDeleteView(LoginRequiredMixin, GestorRequiredMixin, FuncionarioBaseView, DeleteView):

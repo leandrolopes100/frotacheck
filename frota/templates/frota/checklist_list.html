@@ -24,10 +24,10 @@
             <p class="text-sm mt-0.5" style="color:var(--text-muted)">Conformidade e segurança da frota em tempo real.</p>
         </div>
         <div class="flex items-center gap-2 flex-shrink-0">
-            <a href="{% url 'checklist_export_csv' %}"
+            <a href="{% url 'checklist_export_excel' %}"
                class="btn-secondary hidden sm:inline-flex text-xs">
-                <i class="fas fa-arrow-down-to-line"></i>
-                Exportar CSV
+                <i class="fas fa-file-excel"></i>
+                Exportar Excel
             </a>
             <a href="{% url 'checklist_add' %}" class="btn-primary text-xs">
                 <i class="fas fa-plus"></i>
@@ -39,10 +39,19 @@
     <!-- ── Alertas (gestores) ── -->
     {% if user.is_patrao %}
         {% if cnh_expiradas or cnh_vencendo or docs_vencidos or combustivel_critico or veiculos_sem_inspecao_hoje %}
-        <div class="card p-3 mb-6 space-y-2">
+        <div id="painel-alertas" class="card p-3 mb-6">
+            <div class="flex items-center justify-between gap-2 px-1">
+                <button type="button" id="alertas-toggle" class="flex items-center gap-2 text-sm font-semibold py-1" style="color:var(--text-primary)" aria-expanded="true">
+                    <i class="fas fa-bell" style="color:var(--text-dim)"></i>
+                    Alertas <span id="alertas-contador" class="badge-neutral text-xs px-2 py-0.5 rounded-full"></span>
+                    <i id="alertas-seta" class="fas fa-chevron-up text-xs" style="color:var(--text-dim)"></i>
+                </button>
+                <button type="button" id="alertas-reabrir" class="hidden text-xs font-semibold underline" style="color:var(--blue)"></button>
+            </div>
+            <div id="alertas-lista" class="space-y-2 mt-2">
 
             {% if cnh_expiradas %}
-            <div class="alert-item alert-danger" style="padding:10px 14px">
+            <div data-alerta="cnh_expiradas:{{ cnh_expiradas }}" class="alert-item alert-danger" style="padding:10px 14px">
                 <div class="w-7 h-7 flex items-center justify-center rounded-md flex-shrink-0" style="background:rgba(248,81,73,0.1)">
                     <i class="fas fa-id-card text-sm" style="color:var(--red)"></i>
                 </div>
@@ -55,11 +64,14 @@
                    style="background:rgba(248,81,73,0.1); color:var(--red); border:1px solid rgba(248,81,73,0.2)">
                     Ver <i class="fas fa-arrow-right text-[12px]"></i>
                 </a>
+                <button type="button" class="alerta-fechar icon-btn w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0" title="Fechar até amanhã" aria-label="Fechar alerta">
+                    <i class="fas fa-xmark"></i>
+                </button>
             </div>
             {% endif %}
 
             {% if cnh_vencendo %}
-            <div class="alert-item alert-warning" style="padding:10px 14px">
+            <div data-alerta="cnh_vencendo:{{ cnh_vencendo }}" class="alert-item alert-warning" style="padding:10px 14px">
                 <div class="w-7 h-7 flex items-center justify-center rounded-md flex-shrink-0" style="background:rgba(210,153,34,0.1)">
                     <i class="fas fa-clock text-sm" style="color:var(--yellow)"></i>
                 </div>
@@ -72,11 +84,14 @@
                    style="background:rgba(210,153,34,0.1); color:var(--yellow); border:1px solid rgba(210,153,34,0.2)">
                     Ver <i class="fas fa-arrow-right text-[12px]"></i>
                 </a>
+                <button type="button" class="alerta-fechar icon-btn w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0" title="Fechar até amanhã" aria-label="Fechar alerta">
+                    <i class="fas fa-xmark"></i>
+                </button>
             </div>
             {% endif %}
 
             {% if docs_vencidos %}
-            <div class="alert-item alert-danger" style="padding:10px 14px">
+            <div data-alerta="docs_vencidos:{{ docs_vencidos }}" class="alert-item alert-danger" style="padding:10px 14px">
                 <div class="w-7 h-7 flex items-center justify-center rounded-md flex-shrink-0" style="background:rgba(248,81,73,0.1)">
                     <i class="fas fa-file-circle-exclamation text-sm" style="color:var(--red)"></i>
                 </div>
@@ -89,11 +104,14 @@
                    style="background:rgba(248,81,73,0.1); color:var(--red); border:1px solid rgba(248,81,73,0.2)">
                     Ver <i class="fas fa-arrow-right text-[12px]"></i>
                 </a>
+                <button type="button" class="alerta-fechar icon-btn w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0" title="Fechar até amanhã" aria-label="Fechar alerta">
+                    <i class="fas fa-xmark"></i>
+                </button>
             </div>
             {% endif %}
 
             {% if combustivel_critico %}
-            <div class="alert-item" style="padding:10px 14px; background:rgba(240,136,62,0.08); border-color:rgba(240,136,62,0.2)">
+            <div data-alerta="combustivel_critico:{{ combustivel_critico }}" class="alert-item" style="padding:10px 14px; background:rgba(240,136,62,0.08); border-color:rgba(240,136,62,0.2)">
                 <div class="w-7 h-7 flex items-center justify-center rounded-md flex-shrink-0" style="background:rgba(240,136,62,0.1)">
                     <i class="fas fa-gas-pump text-sm" style="color:var(--orange)"></i>
                 </div>
@@ -106,11 +124,14 @@
                    style="background:rgba(240,136,62,0.1); color:var(--orange); border:1px solid rgba(240,136,62,0.2)">
                     Registrar <i class="fas fa-arrow-right text-[12px]"></i>
                 </a>
+                <button type="button" class="alerta-fechar icon-btn w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0" title="Fechar até amanhã" aria-label="Fechar alerta">
+                    <i class="fas fa-xmark"></i>
+                </button>
             </div>
             {% endif %}
 
             {% if veiculos_sem_inspecao_hoje %}
-            <div class="alert-item alert-neutral" style="padding:10px 14px">
+            <div data-alerta="veiculos_sem_inspecao_hoje:{{ veiculos_sem_inspecao_hoje }}" class="alert-item alert-neutral" style="padding:10px 14px">
                 <div class="w-7 h-7 flex items-center justify-center rounded-md flex-shrink-0" style="background:rgba(31,35,40,0.05)">
                     <i class="fas fa-truck text-sm" style="color:var(--text-dim)"></i>
                 </div>
@@ -121,9 +142,13 @@
                 <a href="{% url 'conformidade_frota' %}" class="btn-secondary text-xs flex-shrink-0">
                     Ver <i class="fas fa-arrow-right text-[12px]"></i>
                 </a>
+                <button type="button" class="alerta-fechar icon-btn w-8 h-8 flex items-center justify-center rounded-lg flex-shrink-0" title="Fechar até amanhã" aria-label="Fechar alerta">
+                    <i class="fas fa-xmark"></i>
+                </button>
             </div>
             {% endif %}
 
+            </div>
         </div>
         {% endif %}
     {% endif %}
@@ -484,6 +509,70 @@
 {{ chart_avarias|json_script:"chart-avarias-data" }}
 {{ top_veiculos_labels|json_script:"top-veiculos-labels-data" }}
 {{ top_veiculos_data|json_script:"top-veiculos-data-data" }}
+<script>
+(function () {
+    const painel = document.getElementById('painel-alertas');
+    if (!painel) return;
+    const lista = document.getElementById('alertas-lista');
+    const toggle = document.getElementById('alertas-toggle');
+    const seta = document.getElementById('alertas-seta');
+    const contador = document.getElementById('alertas-contador');
+    const reabrir = document.getElementById('alertas-reabrir');
+    const itens = Array.from(painel.querySelectorAll('[data-alerta]'));
+    const hoje = new Date().toLocaleDateString('sv-SE');
+    const CHAVE_FECHADOS = 'frotacheck.alertas.fechados';
+    const CHAVE_MINIMIZADO = 'frotacheck.alertas.minimizado';
+
+    function lerFechados() {
+        try {
+            const dados = JSON.parse(localStorage.getItem(CHAVE_FECHADOS)) || {};
+            return dados.dia === hoje ? dados.itens : [];
+        } catch (e) { return []; }
+    }
+    function salvarFechados(lista) {
+        localStorage.setItem(CHAVE_FECHADOS, JSON.stringify({ dia: hoje, itens: lista }));
+    }
+
+    function atualizar() {
+        const fechados = lerFechados();
+        let visiveis = 0;
+        itens.forEach(function (el) {
+            const oculto = fechados.includes(el.dataset.alerta);
+            el.style.display = oculto ? 'none' : '';
+            if (!oculto) visiveis++;
+        });
+        const ocultos = itens.length - visiveis;
+        contador.textContent = visiveis;
+        reabrir.textContent = 'Mostrar ' + ocultos + ' fechado' + (ocultos > 1 ? 's' : '');
+        reabrir.classList.toggle('hidden', ocultos === 0);
+        const minimizado = localStorage.getItem(CHAVE_MINIMIZADO) === '1';
+        lista.classList.toggle('hidden', minimizado || visiveis === 0);
+        seta.className = 'fas text-xs ' + (minimizado ? 'fa-chevron-down' : 'fa-chevron-up');
+        toggle.setAttribute('aria-expanded', String(!minimizado));
+        toggle.title = minimizado ? 'Expandir alertas' : 'Minimizar alertas';
+    }
+
+    toggle.addEventListener('click', function () {
+        const minimizado = localStorage.getItem(CHAVE_MINIMIZADO) === '1';
+        localStorage.setItem(CHAVE_MINIMIZADO, minimizado ? '0' : '1');
+        atualizar();
+    });
+    painel.querySelectorAll('.alerta-fechar').forEach(function (botao) {
+        botao.addEventListener('click', function () {
+            const fechados = lerFechados();
+            fechados.push(botao.closest('[data-alerta]').dataset.alerta);
+            salvarFechados(fechados);
+            atualizar();
+        });
+    });
+    reabrir.addEventListener('click', function () {
+        localStorage.removeItem(CHAVE_FECHADOS);
+        localStorage.setItem(CHAVE_MINIMIZADO, '0');
+        atualizar();
+    });
+    atualizar();
+})();
+</script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const chartLabels  = JSON.parse(document.getElementById('chart-labels-data').textContent);

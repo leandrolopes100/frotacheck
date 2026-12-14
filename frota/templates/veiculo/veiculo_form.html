@@ -88,11 +88,25 @@
                 <div>
                     <label class="block text-[12px] font-semibold mb-2" style="color:var(--text-dim)">Foto Principal</label>
                     {{ form.foto }}
+                    {% if form.instance.pk and form.instance.foto %}
+                    <p class="text-xs mt-2" style="color:var(--text-muted)">
+                        <i class="fas fa-paperclip mr-1"></i>Arquivo atual:
+                        <a href="{{ form.instance.foto.url }}" target="_blank" class="font-semibold underline" style="color:var(--blue)">ver foto salva</a>
+                        — escolha outro só se quiser substituir.
+                    </p>
+                    {% endif %}
                     {% if form.foto.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.foto.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
                     <label class="block text-[12px] font-semibold mb-2" style="color:var(--text-dim)">Documento Digital (CRLV)</label>
                     {{ form.documento_impresso }}
+                    {% if form.instance.pk and form.instance.documento_impresso %}
+                    <p class="text-xs mt-2" style="color:var(--text-muted)">
+                        <i class="fas fa-paperclip mr-1"></i>Arquivo atual:
+                        <a href="{% url 'veiculo_documento_download' form.instance.pk %}" target="_blank" class="font-semibold underline" style="color:var(--blue)">ver documento salvo</a>
+                        — escolha outro só se quiser substituir.
+                    </p>
+                    {% endif %}
                     {% if form.documento_impresso.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.documento_impresso.errors.0 }}</p>{% endif %}
                 </div>
             </div>

@@ -146,13 +146,48 @@ class NovoFuncionarioForm(forms.ModelForm):
         model = Funcionario
         fields = ['nome_completo', 'cpf', 'numero_cnh', 'validade_cnh', 'cnh_impressa', 'cargo']
         widgets = {
-            'validade_cnh': forms.DateInput(attrs={'type': 'date', 'class': _INPUT}),
+            'validade_cnh': forms.DateInput(format='%Y-%m-%d', attrs={'type': 'date', 'class': _INPUT}),
             'nome_completo': forms.TextInput(attrs={'placeholder': 'Ex: João Silva', 'class': _INPUT}),
             'cpf': forms.TextInput(attrs={'placeholder': '00000000000', 'class': _INPUT}),
             'numero_cnh': forms.TextInput(attrs={'placeholder': '06966757801', 'class': _INPUT}),
             'cargo': forms.Select(attrs={'class': _SELECT}),
             'cnh_impressa': forms.FileInput(attrs={'class': _FILE}),
         }
+
+
+class EditarFuncionarioForm(NovoFuncionarioForm):
+    password = forms.CharField(
+        label="Nova Senha", required=False,
+        widget=forms.PasswordInput(attrs={'class': _INPUT, 'placeholder': 'Em branco mantém a atual'}),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        usuario = self.instance.usuario
+        self.fields['username'].initial = usuario.username
+        self.fields['email'].initial = usuario.email
+        self.fields['email'].required = False
+
+    def clean_username(self):
+        username = self.cleaned_data['username'].strip()
+        if Usuario.objects.filter(username__iexact=username).exclude(pk=self.instance.usuario_id).exists():
+            raise forms.ValidationError("Este login já está em uso por outro usuário.")
+        return username
+
+    def save(self, commit=True):
+        funcionario = super().save(commit=False)
+        usuario = funcionario.usuario
+        usuario.username = self.cleaned_data['username']
+        usuario.email = self.cleaned_data.get('email', '')
+        is_gestor = self.cleaned_data.get('cargo') == 'Gestor'
+        usuario.is_patrao = is_gestor
+        usuario.is_motorista = not is_gestor
+        if self.cleaned_data.get('password'):
+            usuario.set_password(self.cleaned_data['password'])
+        if commit:
+            usuario.save()
+            funcionario.save()
+        return funcionario
 
 
 # ── VEÍCULO ───────────────────────────────────────────────────────────────────
@@ -174,8 +209,8 @@ class VeiculoForm(forms.ModelForm):
             'fipe': forms.TextInput(attrs={'placeholder': 'Valor de mercado', 'class': _INPUT}),
             'foto': forms.FileInput(attrs={'class': _FILE}),
             'documento_impresso': forms.FileInput(attrs={'class': _FILE}),
-            'vencimento_crlv': forms.DateInput(attrs={'type': 'date', 'class': _INPUT}),
-            'vencimento_seguro': forms.DateInput(attrs={'type': 'date', 'class': _INPUT}),
+            'vencimento_crlv': forms.DateInput(format='%Y-%m-%d', attrs={'type': 'date', 'class': _INPUT}),
+            'vencimento_seguro': forms.DateInput(format='%Y-%m-%d', attrs={'type': 'date', 'class': _INPUT}),
             'km_proxima_revisao': forms.NumberInput(attrs={'placeholder': 'Ex: 150000', 'class': _INPUT}),
         }
 
@@ -239,7 +274,7 @@ class OrdemManutencaoForm(forms.ModelForm):
                 'class': _INPUT, 'placeholder': 'Nome da oficina ou mecânico responsável',
             }),
             'status': forms.Select(attrs={'class': _SELECT}),
-            'data_agendada': forms.DateInput(attrs={'type': 'date', 'class': _INPUT}),
+            'data_agendada': forms.DateInput(format='%Y-%m-%d', attrs={'type': 'date', 'class': _INPUT}),
             'custo': forms.NumberInput(attrs={'class': _INPUT, 'placeholder': '0.00', 'step': '0.01'}),
         }
 
@@ -263,7 +298,7 @@ class AbastecimentoForm(forms.ModelForm):
         widgets = {
             'veiculo': forms.Select(attrs={'class': _SELECT}),
             'motorista': forms.Select(attrs={'class': _SELECT}),
-            'data': forms.DateTimeInput(attrs={'type': 'datetime-local', 'class': _INPUT}),
+            'data': forms.DateTimeInput(format='%Y-%m-%dT%H:%M', attrs={'type': 'datetime-local', 'class': _INPUT}),
             'km_atual': forms.NumberInput(attrs={'class': _INPUT, 'placeholder': '000000'}),
             'litros': forms.NumberInput(attrs={'class': _INPUT, 'placeholder': '0.00', 'step': '0.01'}),
             'valor_total': forms.NumberInput(attrs={'class': _INPUT, 'placeholder': '0.00', 'step': '0.01'}),
