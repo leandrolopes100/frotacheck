@@ -1001,3 +1001,26 @@ class VeiculoUpdateViewTests(TestCase):
         html = self.client.get(self.url).content.decode()
         self.assertIn('value="2027-03-10"', html)
         self.assertIn('value="2027-05-20"', html)
+
+
+class SenhaSimplesTests(TestCase):
+
+    def setUp(self):
+        _criar_motorista('gestor1', is_patrao=True)
+        self.client.login(username='gestor1', password='senha-teste-123')
+        self.dados = {
+            'username': 'pin.usuario', 'email': 'pin@exemplo.com', 'nome_completo': 'Fulano de Tal',
+            'cpf': '39053344705', 'numero_cnh': '98765432100',
+            'validade_cnh': '2030-01-01', 'cargo': 'Motorista',
+        }
+
+    def test_senha_com_quatro_numeros_e_aceita(self):
+        response = self.client.post(reverse('funcionario_add'), {**self.dados, 'password': '1234'})
+        self.assertRedirects(response, reverse('funcionario_list'))
+        self.assertTrue(Usuario.objects.get(username='pin.usuario').check_password('1234'))
+
+    def test_senha_com_menos_de_quatro_caracteres_e_recusada(self):
+        response = self.client.post(reverse('funcionario_add'), {**self.dados, 'password': '123'})
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('password', response.context['form'].errors)
+        self.assertFalse(Usuario.objects.filter(username='pin.usuario').exists())

@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth.password_validation import validate_password
 from django.forms import inlineformset_factory
 from .models import (
     Checklist, Usuario, Funcionario, FotoAvaria, Veiculo,
@@ -116,6 +117,12 @@ class NovoFuncionarioForm(forms.ModelForm):
     password = forms.CharField(label="Senha Inicial", widget=forms.PasswordInput(attrs={'class': _INPUT}))
     email = forms.EmailField(label="E-mail", widget=forms.EmailInput(attrs={'class': _INPUT}))
 
+    def clean_password(self):
+        senha = self.cleaned_data.get('password')
+        if senha:
+            validate_password(senha)
+        return senha
+
     def clean_nome_completo(self):
         nome = self.cleaned_data.get("nome_completo")
         if len(nome) < 5:
@@ -158,7 +165,7 @@ class NovoFuncionarioForm(forms.ModelForm):
 class EditarFuncionarioForm(NovoFuncionarioForm):
     password = forms.CharField(
         label="Nova Senha", required=False,
-        widget=forms.PasswordInput(attrs={'class': _INPUT, 'placeholder': 'Em branco mantém a atual'}),
+        widget=forms.PasswordInput(attrs={'class': _INPUT, 'placeholder': 'Em branco mantém (mín. 4)'}),
     )
 
     def __init__(self, *args, **kwargs):

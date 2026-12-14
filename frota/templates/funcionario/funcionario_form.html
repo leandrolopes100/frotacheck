@@ -58,7 +58,8 @@
                 </div>
                 <div>
                     <label class="block text-sm font-semibold mb-1.5" style="color:var(--text-dim)">Senha <span style="color:var(--red)">*</span></label>
-                    <input type="password" name="password" placeholder="••••••••">
+                    <input type="password" name="password" placeholder="Mínimo 4 caracteres">
+                    {% if form.password.errors %}<p class="text-xs mt-1 font-bold" style="color:var(--red)">{{ form.password.errors.0 }}</p>{% endif %}
                 </div>
             </div>
         </div>
